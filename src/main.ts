@@ -92,11 +92,27 @@ function scrollToExplorer() {
   else el.scrollIntoView({ behavior: 'smooth' });
 }
 document.addEventListener('atlas:focus', (e) => {
-  const d = (e as CustomEvent<{ lng?: number; lat?: number; state?: string }>).detail;
+  const d = (e as CustomEvent<{ lng?: number; lat?: number; state?: string; id?: string }>).detail;
   loadExplorer();
   scrollToExplorer();
-  explorerReady.then((api) => setTimeout(() => (d.state ? api.focusState(d.state) : api.focus(d.lng!, d.lat!, 9)), 700));
+  explorerReady.then((api) =>
+    setTimeout(() => {
+      if (d.state) api.focusState(d.state);
+      else if (!(d.id && api.focusPlace(d.id)) && d.lng != null) api.focus(d.lng, d.lat!, 9);
+    }, 700),
+  );
 });
+
+// Deep links: ?place=<id> or ?state=<abbr> open the map focused on that view.
+{
+  const q = new URLSearchParams(location.search);
+  const place = q.get('place');
+  const state = q.get('state');
+  if (place || state)
+    window.addEventListener('load', () =>
+      document.dispatchEvent(new CustomEvent('atlas:focus', { detail: state ? { state } : { id: place } })),
+    );
+}
 lazy('states', async () =>
   (await import('./sections/states')).initStates((abbr) =>
     document.dispatchEvent(new CustomEvent('atlas:focus', { detail: { state: abbr } })),

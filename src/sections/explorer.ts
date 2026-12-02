@@ -3,7 +3,7 @@ import { ArcLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import { HeatmapLayer, HexagonLayer } from '@deck.gl/aggregation-layers';
 import type { PickingInfo } from '@deck.gl/core';
 import type { IControl } from 'maplibre-gl';
-import { campuses, factories, factoryById, mappedSites, sites, sourceById, stateByAbbr, states, totalMarketMw, type MappedSite } from '../data';
+import { campuses, factories, factoryById, mappedSites, markets, sites, sourceById, stateByAbbr, states, totalMarketMw, type MappedSite } from '../data';
 import { buildDensity, type DensityPoint } from '../lib/geo';
 import { COMPANY_LABEL, escapeHtml, fmtMw, RGB, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
 import { createMap, isLightBasemap, KO_FONT, maplibregl, stateLabels, US_BOUNDS, type Basemap } from '../map/basemap';
@@ -99,6 +99,110 @@ function tooltip({ object }: PickingInfo) {
 export interface ExplorerApi {
   focus(lng: number, lat: number, zoom?: number): void;
   focusState(abbr: string): void;
+  /** Select a site / campus / factory by id. Returns false if it has no map location. */
+  focusPlace(id: string): boolean;
+}
+
+/** Keep ?place= / ?state= in the URL so a view can be shared (one at a time). */
+function setParam(key: 'place' | 'state', value: string) {
+  const url = new URL(location.href);
+  url.searchParams.delete('place');
+  url.searchParams.delete('state');
+  url.searchParams.set(key, value);
+  url.hash = 'explorer';
+  history.replaceState(null, '', url);
+}
+
+interface SearchItem {
+  kind: 'state' | 'place' | 'market';
+  key: string;
+  label: string;
+  sub: string;
+  hay: string;
+  lng: number;
+  lat: number;
+}
+
+const KIND_LABEL = { state: '주', place: '', market: 'DC 시장' } as const;
+
+function searchIndex(): SearchItem[] {
+  const st = (abbr: string) => stateByAbbr.get(abbr)?.ko ?? abbr;
+  const items: SearchItem[] = [
+    ...states.map((s) => ({ kind: 'state' as const, key: s.abbr, label: `${s.ko} · ${s.en}`, sub: `${s.abbr} · ${s.iso}`, hay: '', lng: s.lng, lat: s.lat })),
+    ...factories.map((f) => ({ kind: 'place' as const, key: f.id, label: f.name, sub: `${COMPANY_LABEL[f.company]} 제조 · ${f.city}, ${st(f.state)}`, hay: f.city, lng: f.lng, lat: f.lat })),
+    ...mappedSites.map((d) => ({ kind: 'place' as const, key: d.id, label: d.name, sub: `${COMPANY_LABEL[d.company]} · ${fmtMw(d.mw)} · ${st(d.state)}`, hay: d.customer, lng: d.lng, lat: d.lat })),
+    ...campuses.map((c) => ({ kind: 'place' as const, key: c.id, label: c.name, sub: `${c.operator} · ${fmtMw(c.mw)} · ${st(c.state)}`, hay: c.operator, lng: c.lng, lat: c.lat })),
+    ...markets.map((m) => ({ kind: 'market' as const, key: m.id, label: m.name, sub: `DC 시장 · ${st(m.state)}`, hay: '', lng: m.lng, lat: m.lat })),
+  ];
+  for (const i of items) i.hay = `${i.label} ${i.sub} ${i.hay}`.toLowerCase();
+  return items;
+}
+
+function initSearch(cb: { onState(a: string): void; onPlace(id: string): void; onPoint(lng: number, lat: number): void }) {
+  const input = document.getElementById('ex-search') as HTMLInputElement | null;
+  const list = document.getElementById('ex-search-results');
+  if (!input || !list) return;
+  const index = searchIndex();
+  let hits: SearchItem[] = [];
+  let active = -1;
+
+  const render = () => {
+    list.hidden = !hits.length;
+    input.setAttribute('aria-expanded', String(hits.length > 0));
+    list.innerHTML = hits
+      .map(
+        (h, i) =>
+          `<li role="option" id="ex-opt-${i}" aria-selected="${i === active}" data-i="${i}"><b>${escapeHtml(h.label)}</b><small>${
+            KIND_LABEL[h.kind] ? `${KIND_LABEL[h.kind]} · ` : ''
+          }${escapeHtml(h.sub)}</small></li>`,
+      )
+      .join('');
+    if (active >= 0) input.setAttribute('aria-activedescendant', `ex-opt-${active}`);
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const choose = (h: SearchItem | undefined) => {
+    if (!h) return;
+    input.value = h.label;
+    hits = [];
+    active = -1;
+    render();
+    if (h.kind === 'state') cb.onState(h.key);
+    else if (h.kind === 'place') cb.onPlace(h.key);
+    else cb.onPoint(h.lng, h.lat);
+  };
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    hits = terms.length ? index.filter((i) => terms.every((t) => i.hay.includes(t))).slice(0, 8) : [];
+    active = hits.length ? 0 : -1;
+    render();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!hits.length) return;
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+      render();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      choose(hits[active]);
+    } else if (e.key === 'Escape') {
+      hits = [];
+      render();
+    }
+  });
+  list.addEventListener('mousedown', (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+    if (li) {
+      e.preventDefault();
+      choose(hits[Number(li.dataset.i)]);
+    }
+  });
+  input.addEventListener('blur', () => {
+    hits = [];
+    render();
+  });
 }
 
 export function initExplorer(): ExplorerApi {
@@ -134,16 +238,31 @@ export function initExplorer(): ExplorerApi {
     onClick: (info: PickingInfo) => {
       if (!info.object || 'market' in info.object) return;
       if ('iso' in info.object) return api.focusState(info.object.abbr as string);
-      const d = info.object as Picked;
-      const html = detailHtml(d);
-      const swap = () => (detailEl.innerHTML = html);
-      if (document.startViewTransition) document.startViewTransition(swap);
-      else swap();
-      flyTo(d.lng, d.lat, Math.max(map.getZoom(), isFactory(d) ? 10 : 9));
+      select(info.object as Picked);
     },
     layers: [],
   });
   map.addControl(overlay as unknown as IControl);
+
+  /** Show a feature's detail card, fly to it and make the URL shareable. */
+  function select(d: Picked, zoom?: number) {
+    const html = detailHtml(d) + `<button class="link-btn share-btn" type="button" data-share>🔗 이 위치 링크 복사</button>`;
+    const swap = () => (detailEl.innerHTML = html);
+    if (document.startViewTransition) document.startViewTransition(swap);
+    else swap();
+    flyTo(d.lng, d.lat, zoom ?? Math.max(map.getZoom(), isFactory(d) ? 10 : 9));
+    setParam('place', d.id);
+  }
+  detailEl.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-share]');
+    if (!b) return;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      b.textContent = '✓ 링크를 복사했습니다';
+    } catch {
+      b.textContent = location.href;
+    }
+  });
 
   function update() {
     const year = Number(yearInput.value);
@@ -232,7 +351,7 @@ export function initExplorer(): ExplorerApi {
           getPosition: (d) => [d.lng, d.lat],
           getRadius: (d) => Math.sqrt(d.mw ?? 200) * 900,
           radiusMinPixels: 5,
-          radiusMaxPixels: 40,
+          radiusMaxPixels: zoom > 8 ? 16 : 40,
           getFillColor: light ? [30, 60, 140, 40] : [...RGB.campus, 30],
           getLineColor: light ? [30, 60, 140, 230] : [...RGB.campus, 220],
           stroked: true,
@@ -246,7 +365,7 @@ export function initExplorer(): ExplorerApi {
           getPosition: (d) => [d.lng, d.lat],
           getRadius: (d) => Math.sqrt(d.mw ?? 20) * 1600,
           radiusMinPixels: 6,
-          radiusMaxPixels: 36,
+          radiusMaxPixels: zoom > 8 ? 14 : 36,
           getFillColor: (d) => [...RGB[d.company], 210],
           getLineColor: (d) => (d.location === 'exact' ? [255, 255, 255, 255] : [0, 0, 0, 255]),
           stroked: true,
@@ -332,6 +451,7 @@ export function initExplorer(): ExplorerApi {
     raf = requestAnimationFrame(update);
   });
 
+  const placeById = new Map<string, Picked>([...factories, ...mappedSites, ...campuses].map((d) => [d.id, d]));
   const api: ExplorerApi = {
     focus: (lng, lat, zoom = 9) => flyTo(lng, lat, zoom),
     focusState: (abbr) => {
@@ -339,8 +459,20 @@ export function initExplorer(): ExplorerApi {
       if (!st) return;
       stateSelect.value = abbr;
       flyTo(st.lng, st.lat, STATE_ZOOM[abbr] ?? 6);
+      setParam('state', abbr);
+    },
+    focusPlace: (id) => {
+      const d = placeById.get(id);
+      if (d) select(d);
+      return !!d;
     },
   };
+
+  initSearch({
+    onState: (abbr) => api.focusState(abbr),
+    onPlace: (id) => api.focusPlace(id),
+    onPoint: (lng, lat) => flyTo(lng, lat, 8),
+  });
 
   yearInput.addEventListener('input', update);
   bindChips('ex-companies', update);

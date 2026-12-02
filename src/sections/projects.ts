@@ -1,7 +1,8 @@
-import { campuses, factoryById, sites, sourceById, stateByAbbr } from '../data';
+import { campuses, factories, factoryById, seriesList as series, sites, sourceById, stateByAbbr, timeline } from '../data';
 import { COMPANY_LABEL, escapeHtml, fmtMw, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
 
 interface Row {
+  id: string;
   kind: 'bloom' | 'fcel' | 'campus';
   org: string;
   name: string;
@@ -41,6 +42,7 @@ function rows(): Row[] {
   const fromSites: Row[] = sites.map((s) => {
     const src = sourceById.get(s.sources[0])!;
     return {
+      id: s.id,
       kind: s.company,
       org: COMPANY_LABEL[s.company],
       name: s.name,
@@ -62,6 +64,7 @@ function rows(): Row[] {
   const fromCampuses: Row[] = campuses.map((c) => {
     const src = sourceById.get(c.sources[0])!;
     return {
+      id: c.id,
       kind: 'campus',
       org: c.operator,
       name: c.name,
@@ -130,7 +133,7 @@ export function initProjects() {
           <td class="wrap">${escapeHtml(r.name)}${r.verified ? '' : ' <span class="badge badge--est">추정</span>'}</td>
           <td class="wrap">${escapeHtml(r.customer)}</td>
           <td>${escapeHtml(stateName(r.state))}</td>
-          <td>${r.lng !== null ? `<button class="link-btn" data-lng="${r.lng}" data-lat="${r.lat}">${r.where} · 지도 ↗</button>` : r.where}</td>
+          <td>${r.lng !== null ? `<button class="link-btn" data-id="${r.id}" data-lng="${r.lng}" data-lat="${r.lat}">${r.where} · 지도 ↗</button>` : r.where}</td>
           <td class="num">${fmtMw(r.mw)}</td>
           <td>${r.status}</td>
           <td class="num">${r.year}</td>
@@ -147,7 +150,7 @@ export function initProjects() {
   table.addEventListener('click', (e) => {
     const go = (e.target as HTMLElement).closest<HTMLElement>('[data-lng]');
     if (go) {
-      document.dispatchEvent(new CustomEvent('atlas:focus', { detail: { lng: Number(go.dataset.lng), lat: Number(go.dataset.lat) } }));
+      document.dispatchEvent(new CustomEvent('atlas:focus', { detail: { id: go.dataset.id, lng: Number(go.dataset.lng), lat: Number(go.dataset.lat) } }));
       return;
     }
     const th = (e.target as HTMLElement).closest('th');
@@ -182,7 +185,14 @@ export function initProjects() {
 
 export function initSources() {
   const used = new Map<string, number>();
-  for (const r of [...sites, ...campuses]) for (const s of r.sources) used.set(s, (used.get(s) ?? 0) + 1);
+  const records = [...factories, ...sites, ...campuses, ...timeline, ...series];
+  for (const r of records) for (const s of r.sources) used.set(s, (used.get(s) ?? 0) + 1);
+  const ok = records.filter((r) => r.verified).length;
+  const asOf = records.map((r) => r.asOf).sort().at(-1);
+  const summary = document.getElementById('sources-summary');
+  if (summary)
+    summary.innerHTML = `<b class="mono">${ok}/${records.length}</b> 레코드 1차 출처 대조 완료 · 출처 <b class="mono">${sourceById.size}</b>건 · 기준일 <span class="mono">${asOf}</span>
+      <small>공장 ${factories.length} · 사이트 ${sites.length} · 캠퍼스 ${campuses.length} · 타임라인 ${timeline.length} · 시계열 ${series.length}. 시장별 연도 추이(점구름)만 편집 추정치입니다.</small>`;
   document.getElementById('sources-list')!.innerHTML = [...sourceById.values()]
     .map(
       (s) =>

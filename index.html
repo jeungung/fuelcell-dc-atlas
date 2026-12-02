@@ -103,7 +103,7 @@
             <li class="step" data-step="4">
               <p class="eyebrow">Chapter 05 · Economics</p>
               <h2 class="h2">연료는 <span class="c-fcel">가스</span>, 경쟁자는 <span class="c-dc">시간</span>.</h2>
-              <p class="lede">온사이트 연료전지의 운영비는 천연가스 가격에 연동됩니다. Henry Hub는 2024년 역대 최저(실질) $2.19에서 2025년 $3.52로 올랐고, 같은 기간 산업용 전기요금도 8.13¢에서 8.62¢/kWh로 상승했습니다. 결국 ‘전력까지 걸리는 시간’이 가장 비싼 비용입니다.</p>
+              <p class="lede">온사이트 연료전지의 운영비는 천연가스 가격에 연동됩니다. Henry Hub는 2024년 역대 최저(실질) $2.19에서 2025년 $3.52로 올랐고, 같은 기간 산업용 전기요금도 8.13¢에서 8.51¢/kWh로(EIA 연간 Table 2.4) 상승했습니다. 결국 ‘전력까지 걸리는 시간’이 가장 비싼 비용입니다.</p>
             </li>
           </ol>
         </div>
@@ -125,6 +125,13 @@
                 <button class="chip" aria-pressed="false" data-key="streets">일반 지도</button>
                 <button class="chip" aria-pressed="false" data-key="satellite">위성</button>
               </div>
+            </div>
+            <div class="panel__group search">
+              <h3><label for="ex-search">장소 검색</label></h3>
+              <input id="ex-search" class="select search__input" type="search" autocomplete="off" spellcheck="false"
+                placeholder="예: 버지니아, Oracle, Fremont, Derby…" role="combobox" aria-expanded="false"
+                aria-controls="ex-search-results" aria-autocomplete="list" />
+              <ul id="ex-search-results" class="search__results" role="listbox" hidden></ul>
             </div>
             <div class="panel__group">
               <h3><label for="ex-state">주(州) 이동</label></h3>
@@ -257,7 +264,7 @@
                 <li>투자 판단용 자료가 아닙니다. 최신 수치는 각 사 공시(10-K/10-Q)를 확인하세요.</li>
               </ul>
             </div>
-            <div class="card"><h3>출처 목록</h3><ol class="sources" id="sources-list"></ol></div>
+            <div class="card"><h3>출처 목록</h3><p class="sources-summary" id="sources-summary"></p><ol class="sources" id="sources-list"></ol></div>
           </div>
         </div>
       </section>

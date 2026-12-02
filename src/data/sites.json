@@ -31,21 +31,21 @@
   },
   {
     "id": "be-ebay-ut", "company": "bloom", "name": "eBay 유타 데이터센터", "customer": "eBay",
-    "state": "UT", "location": "approx", "lng": -111.93, "lat": 40.56, "mw": 6, "status": "operating", "year": 2013, "segment": "datacenter", "factory": "be-fremont",
-    "note": "연료전지를 주전원으로 쓰고 그리드를 백업으로 둔 초기 데이터센터 사례.",
-    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
+    "state": "UT", "location": "approx", "lng": -111.96, "lat": 40.56, "mw": 6, "status": "operating", "year": 2013, "segment": "datacenter", "factory": "be-fremont",
+    "note": "2012-06 발표(6 MW 계획), 2013-09 가동. Bloom 서버 30대를 IT 부하의 주전원으로, 그리드는 백업 — 디젤 발전기·UPS 생략. 연료는 천연가스(바이오가스 상쇄 구매).",
+    "sources": ["dck-ebay"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "be-apple-nc", "company": "bloom", "name": "Apple Maiden 데이터센터", "customer": "Apple",
     "state": "NC", "location": "approx", "lng": -81.21, "lat": 35.58, "mw": 10, "status": "operating", "year": 2012, "segment": "datacenter", "factory": "be-fremont",
-    "note": "바이오가스 연료전지 + 태양광 조합의 초기 대형 사례.",
-    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
+    "note": "2012-05 NCUC가 4.8 MW 승인 → 2012-12 10 MW(50대)로 확장 신청. 매립지 바이오가스(directed biogas) 사용. 당시 비유틸리티 최대 연료전지 설비.",
+    "sources": ["apple-maiden"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "be-delmarva", "company": "bloom", "name": "Delmarva Power 연료전지 (Red Lion)", "customer": "Delmarva Power",
-    "state": "DE", "location": "approx", "lng": -75.63, "lat": 39.60, "mw": 30, "status": "operating", "year": 2013, "segment": "utility", "factory": "be-newark",
-    "note": "델라웨어 Newark 공장 유치와 연계된 유틸리티 규모 설치.",
-    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
+    "state": "DE", "location": "approx", "lng": -75.64, "lat": 39.6, "mw": 30, "status": "operating", "year": 2013, "segment": "utility", "factory": "be-newark",
+    "note": "델라웨어 전역 30 MW(Red Lion Energy Center 27 MW + Brookside 3 MW). Newark 공장 유치 조건으로 체결된 유틸리티 계약.",
+    "sources": ["be-delmarva", "enr-red-lion"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-texas-75", "company": "fcel", "name": "텍사스 데이터센터 75 MW (용량 예약 계약)", "customer": "대형 데이터센터 운영사 (비공개)",
@@ -55,50 +55,50 @@
   },
   {
     "id": "fc-fit-energy", "company": "fcel", "name": "Fit Energy 데이터센터 (최대 380 MW)", "customer": "Fit Energy USA",
-    "state": "PA", "location": "approx", "lng": -76.03, "lat": 41.18, "mw": 380, "status": "announced", "year": 2026, "segment": "datacenter", "factory": "fc-torrington",
-    "note": "2026-06-24 발표. 초기 30 MW는 선수금 확정, 이후 100·125·125 MW 3단계는 Fit Energy 선택권. 위치는 Fit Energy가 발표한 펜실베이니아 Newport Township 캠퍼스로 추정(미확정).",
-    "sources": ["fc-fit", "fc-q3-26"], "asOf": "2026-12-02", "verified": false
+    "state": "PA", "location": "approx", "lng": -76.05, "lat": 41.17, "mw": 380, "status": "announced", "year": 2026, "segment": "datacenter", "factory": "fc-torrington",
+    "note": "2026-06-24 발표. 초기 30 MW는 선수금 확정, 이후 100·125·125 MW 3단계는 Fit Energy 선택권. Fit Energy는 2026-10 펜실베이니아 Luzerne 카운티 Newport Township(폐광 부지)에 연료전지 데이터센터 캠퍼스를 발표 — 380 MW 전량이 이 부지인지는 미공개.",
+    "sources": ["fc-fit", "power-fit", "fc-q3-26"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-diversified-dc", "company": "fcel", "name": "Diversified · TESIAC 애팔래치아 데이터센터 (최대 360 MW)", "customer": "Diversified Energy / TESIAC",
-    "state": "WV", "location": "approx", "lng": -80.95, "lat": 38.60, "mw": 360, "status": "announced", "year": 2025, "segment": "datacenter", "factory": "fc-torrington",
+    "state": "WV", "location": "approx", "lng": -80.95, "lat": 38.6, "mw": 360, "status": "announced", "year": 2025, "segment": "datacenter", "factory": "fc-torrington",
     "note": "2025-03-10 발표. 버지니아·웨스트버지니아·켄터키 3개 사이트에 천연가스·탄광메탄(CMM) 기반 최대 360 MW, 2년 내 공급 목표. 지도 위치는 권역 근사.",
     "sources": ["fc-diversified"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-derby", "company": "fcel", "name": "Derby 연료전지 프로젝트", "customer": "Connecticut 재생에너지 조달",
-    "state": "CT", "location": "approx", "lng": -73.09, "lat": 41.32, "mw": 14.8, "status": "operating", "year": 2023, "segment": "utility", "factory": "fc-torrington",
-    "note": "SureSource 탄산염 플랫폼.",
-    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
+    "state": "CT", "location": "approx", "lng": -73.08, "lat": 41.33, "mw": 14, "status": "operating", "year": 2023, "segment": "utility", "factory": "fc-torrington",
+    "note": "200 Roosevelt Dr. 2023-11-16 개소, SureSource 3000 10대. Eversource·UI에 PPA로 판매. 북미 2위 규모(1위 Bridgeport). 별도 2.8 MW(Coon Hollow Rd) 개발 중.",
+    "sources": ["fc-derby"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-bridgeport", "company": "fcel", "name": "Bridgeport Fuel Cell Park", "customer": "Bridgeport Fuel Cell, LLC",
     "state": "CT", "location": "approx", "lng": -73.18, "lat": 41.18, "mw": 14.9, "status": "operating", "year": 2013, "segment": "utility", "factory": "fc-torrington",
-    "note": "도심 부지형 연료전지 발전단지.",
-    "sources": ["fcel-web"], "asOf": "2026-12-02", "verified": false
+    "note": "2013-12 준공. DFC3000(2.8 MW) 5대 + ORC 터빈. 2019년 Dominion으로부터 지분 100% 인수(현금 3,540만 달러). CL&P 15년 고정가 PPA.",
+    "sources": ["fc-bridgeport"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-yaphank", "company": "fcel", "name": "LIPA Yaphank Fuel Cell Park", "customer": "PSEG Long Island / LIPA",
-    "state": "NY", "location": "approx", "lng": -72.92, "lat": 40.84, "mw": 7.4, "status": "operating", "year": 2021, "segment": "utility", "factory": "fc-torrington",
-    "note": "롱아일랜드 그리드 지원용.",
-    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
+    "state": "NY", "location": "approx", "lng": -72.92, "lat": 40.84, "mw": 7.4, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
+    "note": "Brookhaven 매립지. 2022-01 조건부 상업운전, SureSource 3000 3대. PSEG Long Island FIT IV 입찰, LIPA 20년 PPA. FuelCell의 뉴욕주 첫 프로젝트.",
+    "sources": ["fc-yaphank"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-groton-navy", "company": "fcel", "name": "Groton 프로젝트 (Naval Submarine Base New London)", "customer": "U.S. Navy / CMEEC",
     "state": "CT", "location": "approx", "lng": -72.09, "lat": 41.39, "mw": 7.4, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
-    "note": "FY26 2분기 설비 업그레이드 결정으로 수리 중 출력 감소·손상차손 인식.",
-    "sources": ["fc-q2-26"], "asOf": "2026-12-02", "verified": false
+    "note": "2022-12-16 상업운전(초기 약 6 MW, 정격 7.4 MW). CMEEC 20년 PPA, 비상 시 해군기지 마이크로그리드로 분리. FY26 2분기 설비 업그레이드 결정으로 출력 감소·손상차손 인식.",
+    "sources": ["fc-groton", "fc-q2-26"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-toyota-lb", "company": "fcel", "name": "Toyota Tri-gen (Port of Long Beach)", "customer": "Toyota",
     "state": "CA", "location": "approx", "lng": -118.21, "lat": 33.76, "mw": 2.3, "status": "operating", "year": 2023, "segment": "industrial", "factory": "fc-torrington",
-    "note": "바이오가스로 전력·수소·물을 동시 생산하는 트라이젠.",
-    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
+    "note": "2023-10 상업운전, 2024-05 개소식. 2.3 MW 탄산염 연료전지로 전력·수소(최대 1,200 kg/일)·물 동시 생산. 잔여 전력은 SCE에 판매, 20년 계약.",
+    "sources": ["toyota-trigen"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-tulare", "company": "fcel", "name": "Tulare BioMAX", "customer": "City of Tulare",
-    "state": "CA", "location": "approx", "lng": -119.35, "lat": 36.20, "mw": 2.8, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
-    "note": "하수처리장 바이오가스 연료.",
-    "sources": ["fcel-web"], "asOf": "2026-12-02", "verified": false
+    "state": "CA", "location": "approx", "lng": -119.35, "lat": 36.2, "mw": 2.8, "status": "operating", "year": 2019, "segment": "utility", "factory": "fc-torrington",
+    "note": "2019-12 상업운전. Tulare 하수처리장 바이오가스(기존엔 소각) 사용, 소화조에 열 공급. CA BioMAT 프로그램 SCE 20년 PPA.",
+    "sources": ["fc-tulare"], "asOf": "2026-12-02", "verified": true
   }
 ]

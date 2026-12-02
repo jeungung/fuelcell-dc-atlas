@@ -7,9 +7,9 @@
   },
   {
     "id": "be-newark", "company": "bloom", "name": "Bloom Newark 공장", "city": "Newark", "state": "DE",
-    "lng": -75.75, "lat": 39.67, "capacityMwYr": null, "targetMwYr": null, "targetDate": null,
-    "note": "동부 제조 거점. 2026년 생산능력 확장은 Fremont 중심으로 진행.",
-    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
+    "lng": -75.754, "lat": 39.671, "capacityMwYr": null, "targetMwYr": null, "targetDate": null,
+    "note": "2012-04 착공, 옛 Chrysler 부지(델라웨어대 STAR 캠퍼스) 약 20만 sq ft. Delmarva 30 MW 계약과 연계해 유치. 2026년 생산능력 확장은 Fremont 중심.",
+    "sources": ["de-bloom-2012", "enr-red-lion"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "fc-torrington", "company": "fcel", "name": "FuelCell Torrington 공장", "city": "Torrington", "state": "CT",
@@ -20,7 +20,7 @@
   {
     "id": "fc-calgary", "company": "fcel", "name": "FuelCell Calgary 기술센터", "city": "Calgary", "state": "AB (Canada)",
     "lng": -114.03, "lat": 51.08, "capacityMwYr": null, "targetMwYr": null, "targetDate": null,
-    "note": "고체산화물(SOFC/SOEC) 개발 거점.",
-    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
+    "note": "고체산화물(SOFC/SOEC) 모듈 제조·개발 거점. 모듈은 Calgary에서 만들고 Torrington에서 최종 조립. 생산능력 수치는 비공개.",
+    "sources": ["fc-calgary"], "asOf": "2026-12-02", "verified": true
   }
 ]
