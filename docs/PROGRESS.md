@@ -7,7 +7,8 @@
 
 ## 체크리스트
 - [x] Phase 0 — 플랜/재개 문서 작성, 로컬 git init
-- [ ] Phase 0 — GitHub 레포 생성 및 push (gh 로그인 필요)
+- [x] Phase 0 — GitHub 레포 생성 (https://github.com/jeungung/fuelcell-dc-atlas), origin 연결
+- [ ] Phase 0 — 첫 push (macOS 키체인이 다른 계정 Limjungung 자격증명 사용 → 403)
 - [ ] Phase 1 — 스캐폴딩 (Vite+TS, 다크 토큰, Pages 배포)
 - [ ] Phase 2 — 데이터 스키마 + 1차 수집
 - [ ] Phase 3 — Explorer 지도
@@ -32,5 +33,5 @@
 - GitHub CLI 미로그인 → 원격 레포 생성 보류.
 
 ## 다음 할 일
-1. `gh auth login` 후 `gh repo create fuelcell-dc-atlas --private --source=. --push`
+1. jeungung 계정으로 git 인증 후 `git push -u origin main`
 2. Phase 1 착수: 미정 3개 결정 → 스캐폴딩
