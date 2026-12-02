@@ -40,7 +40,7 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
     },
   },
   {
-    caption: cite('queue-total') + ' — 2024년 값은 근사',
+    caption: cite('queue-total') + ' — Queued Up 2025·2026 Edition (2021·22년 값은 이전 에디션 근사)',
     option: () => {
       const q = pts('queue-total');
       const d = pts('queue-duration');
@@ -51,7 +51,7 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
         ],
         title: [
           { text: '대기 용량 (GW)', left: 50, top: 8, textStyle: { color: '#9aa1ad', fontSize: 12, fontWeight: 500 } },
-          { text: '신청→운전 중위 (년)', left: '58%', top: 8, textStyle: { color: '#9aa1ad', fontSize: 12, fontWeight: 500 } },
+          { text: '신청→운전 중위 (개월, 준공연도)', left: '58%', top: 8, textStyle: { color: '#9aa1ad', fontSize: 12, fontWeight: 500 } },
         ],
         tooltip: { trigger: 'axis' },
         xAxis: [
@@ -81,14 +81,14 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
             lineStyle: { width: 3, color: '#ffd166' },
             itemStyle: { color: '#ffd166' },
             areaStyle: { color: gradient('rgba(255,209,102,0.35)', 'rgba(255,209,102,0)') },
-            label: { show: true, position: 'top', color: '#e8eaee', fontFamily: 'JetBrains Mono', formatter: '{c}년' },
+            label: { show: true, position: 'top', color: '#e8eaee', fontFamily: 'JetBrains Mono', formatter: '{c}개월' },
           },
         ],
       };
     },
   },
   {
-    caption: cite('be-revenue-quarterly') + ' (10-Q)',
+    caption: '출처: Bloom Energy 분기 실적 8-K (SEC EDGAR) — 2026년 3분기 $1,235.8M',
     option: () => {
       const p = pts('be-revenue-quarterly');
       return {
@@ -100,23 +100,23 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
           {
             type: 'bar',
             data: p.map((d) => d.y),
-            barWidth: '50%',
+            barWidth: '58%',
             itemStyle: { color: gradient('#34f5c5', 'rgba(52,245,197,0.08)'), borderRadius: [6, 6, 0, 0] },
-            label: { show: true, position: 'top', color: '#e8eaee', fontFamily: 'JetBrains Mono' },
+            label: { show: true, position: 'top', color: '#e8eaee', fontSize: 10, fontFamily: 'JetBrains Mono', formatter: (q: { value: number }) => Math.round(q.value).toString() },
           },
         ],
       };
     },
   },
   {
-    caption: cite('fc-revenue-annual') + ' · 데이터센터·유틸리티 사이트 용량은 본 DB 기준',
+    caption: 'FuelCell 프로젝트·계약 용량(MW, 로그) — 진한 막대 = 데이터센터. 출처: FuelCell 8-K·보도자료',
     option: () => {
       const fc = sites.filter((s) => s.company === 'fcel');
       const torr = factories.find((f) => f.id === 'fc-torrington');
       return {
         grid: { left: 10, right: 50, top: 40, bottom: 30, containLabel: true },
         title: {
-          text: `Torrington 생산능력 ~${torr?.capacityMwYr ?? '?'} MW/yr`,
+          text: `Torrington → ${torr?.targetMwYr ?? '?'} MW/yr (${torr?.targetDate ?? ''})`,
           right: 10,
           top: 6,
           textStyle: { color: '#ff9f43', fontSize: 12, fontWeight: 500 },
@@ -141,7 +141,7 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
     },
   },
   {
-    caption: cite('henry-hub', 'industrial-price') + ' — 2023·24 전기요금은 근사',
+    caption: cite('henry-hub', 'industrial-price') + ' — 2020–23 전기요금은 근사',
     option: () => {
       const hh = pts('henry-hub');
       const ip = pts('industrial-price');

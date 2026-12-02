@@ -1,86 +1,104 @@
 [
   {
-    "id": "be-aep-ohio", "company": "bloom", "name": "AEP Ohio — 데이터센터 온사이트 연료전지", "customer": "AEP Ohio (AWS·Cologix 데이터센터)",
-    "state": "OH", "lng": -82.99, "lat": 40.02, "mw": 100, "status": "construction", "year": 2025, "segment": "datacenter", "factory": "be-newark",
-    "note": "AEP의 최대 1 GW 구매 약정 중 첫 물량. 중부 오하이오 데이터센터 고객 대상, PUCO 승인. 위치는 콜럼버스 권역 근사.",
-    "sources": ["aep", "bloom-ir"], "asOf": "2025-11-01", "verified": false
+    "id": "be-oracle-us", "company": "bloom", "name": "Oracle OCI 데이터센터 (최대 2.8 GW 합의)", "customer": "Oracle",
+    "state": "US", "location": "undisclosed", "lng": null, "lat": null, "mw": 1200, "status": "construction", "year": 2026, "segment": "datacenter", "factory": "be-fremont",
+    "note": "2026-04-13 마스터 서비스 계약: 최대 2.8 GW 중 약 1.2 GW 계약 체결, 2026–2027 미국 내 Oracle 프로젝트에 배치. 2025년 첫 시스템은 55일 만에 가동. 사이트는 비공개.",
+    "sources": ["be-oracle-26", "be-oracle-25"], "asOf": "2026-12-02", "verified": true
   },
   {
-    "id": "be-coreweave-il", "company": "bloom", "name": "CoreWeave 일리노이 데이터센터", "customer": "CoreWeave",
-    "state": "IL", "lng": -88.17, "lat": 42.33, "mw": null, "status": "operating", "year": 2024, "segment": "datacenter", "factory": "be-fremont",
-    "note": "AI/HPC 데이터센터 온사이트 전력. 용량 비공개. 위치는 Volo, IL 근사.",
-    "sources": ["bloom-ir"], "asOf": "2025-11-01", "verified": false
+    "id": "be-aep-ohio", "company": "bloom", "name": "AEP Ohio — 데이터센터 고객용 연료전지", "customer": "AEP Ohio (AWS·Cologix 데이터센터)",
+    "state": "OH", "location": "approx", "lng": -82.99, "lat": 40.02, "mw": 100, "status": "construction", "year": 2025, "segment": "datacenter", "factory": "be-fremont",
+    "note": "AEP의 최대 1 GW 조달 약정(2024-11-14) 중 첫 2개 프로젝트 100 MW, PUCO 승인 신청. 전력망으로 역송하지 않는 고객 전용 설비. 지도 위치는 콜럼버스 권역 근사.",
+    "sources": ["be-aep", "aep-ohio"], "asOf": "2026-12-02", "verified": true
   },
   {
-    "id": "be-equinix", "company": "bloom", "name": "Equinix 데이터센터 (다수 사이트)", "customer": "Equinix",
-    "state": "CA", "lng": -121.89, "lat": 37.34, "mw": 100, "status": "operating", "year": 2025, "segment": "datacenter", "factory": "be-fremont",
-    "note": "미국 내 19개 IBX 데이터센터에 누적 100 MW 이상 (2025년 2월 발표). 지도 위치는 실리콘밸리 대표점.",
-    "sources": ["bloom-ir"], "asOf": "2025-11-01", "verified": true
+    "id": "be-coreweave-il", "company": "bloom", "name": "CoreWeave · Chirisa 데이터센터 (Volo)", "customer": "CoreWeave / Chirisa Technology Parks",
+    "state": "IL", "location": "exact", "lng": -88.17, "lat": 42.33, "mw": null, "status": "construction", "year": 2025, "segment": "datacenter", "factory": "be-fremont",
+    "note": "2024-07 발표. 시카고 북서부 Volo의 AI 데이터센터에 그리드 병렬 연료전지 마이크로그리드, 2025년 3분기 가동 목표로 발표. 용량 비공개.",
+    "sources": ["be-coreweave"], "asOf": "2026-12-02", "verified": true
+  },
+  {
+    "id": "be-equinix", "company": "bloom", "name": "Equinix IBX 데이터센터 19곳 (6개 주)", "customer": "Equinix",
+    "state": "CA", "location": "approx", "lng": -121.89, "lat": 37.34, "mw": 105, "status": "operating", "year": 2025, "segment": "datacenter", "factory": "be-fremont",
+    "note": "2015년 실리콘밸리 1 MW 파일럿에서 시작 → 19개 IBX, 100 MW 초과 계약(약 75 MW 운영 + 30 MW 건설, 2025-02-20 발표). 지도 위치는 실리콘밸리 대표점.",
+    "sources": ["be-equinix"], "asOf": "2026-12-02", "verified": true
+  },
+  {
+    "id": "be-ntt-global", "company": "bloom", "name": "NTT Global Data Centers (해외 포함 다수)", "customer": "NTT DATA",
+    "state": "Global", "location": "undisclosed", "lng": null, "lat": null, "mw": 900, "status": "announced", "year": 2027, "segment": "datacenter", "factory": "be-fremont",
+    "note": "2026-11-05 발표. Bloom 최대 해외 프로젝트, 연료전지를 주전원으로 사용. 첫 출하 2027년 예정, 국가·사이트 비공개.",
+    "sources": ["be-ntt"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "be-ebay-ut", "company": "bloom", "name": "eBay 유타 데이터센터", "customer": "eBay",
-    "state": "UT", "lng": -111.93, "lat": 40.56, "mw": 6, "status": "operating", "year": 2013, "segment": "datacenter", "factory": "be-fremont",
-    "note": "그리드를 백업으로 두고 연료전지를 주전원으로 쓴 초기 데이터센터 사례.",
-    "sources": ["bloom-news"], "asOf": "2025-11-01", "verified": false
+    "state": "UT", "location": "approx", "lng": -111.93, "lat": 40.56, "mw": 6, "status": "operating", "year": 2013, "segment": "datacenter", "factory": "be-fremont",
+    "note": "연료전지를 주전원으로 쓰고 그리드를 백업으로 둔 초기 데이터센터 사례.",
+    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "be-apple-nc", "company": "bloom", "name": "Apple Maiden 데이터센터", "customer": "Apple",
-    "state": "NC", "lng": -81.21, "lat": 35.58, "mw": 10, "status": "operating", "year": 2012, "segment": "datacenter", "factory": "be-fremont",
-    "note": "바이오가스 기반 연료전지 + 태양광 조합.",
-    "sources": ["bloom-news"], "asOf": "2025-11-01", "verified": false
+    "state": "NC", "location": "approx", "lng": -81.21, "lat": 35.58, "mw": 10, "status": "operating", "year": 2012, "segment": "datacenter", "factory": "be-fremont",
+    "note": "바이오가스 연료전지 + 태양광 조합의 초기 대형 사례.",
+    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "be-delmarva", "company": "bloom", "name": "Delmarva Power 연료전지 (Red Lion)", "customer": "Delmarva Power",
-    "state": "DE", "lng": -75.63, "lat": 39.60, "mw": 30, "status": "operating", "year": 2013, "segment": "utility", "factory": "be-newark",
+    "state": "DE", "location": "approx", "lng": -75.63, "lat": 39.60, "mw": 30, "status": "operating", "year": 2013, "segment": "utility", "factory": "be-newark",
     "note": "델라웨어 Newark 공장 유치와 연계된 유틸리티 규모 설치.",
-    "sources": ["bloom-news"], "asOf": "2025-11-01", "verified": false
+    "sources": ["bloom-news"], "asOf": "2026-12-02", "verified": false
   },
   {
-    "id": "fc-derby", "company": "fcel", "name": "Derby 연료전지 프로젝트", "customer": "Connecticut 재생에너지 조달 (CT)",
-    "state": "CT", "lng": -73.09, "lat": 41.32, "mw": 14.8, "status": "operating", "year": 2023, "segment": "utility", "factory": "fc-torrington",
-    "note": "SureSource 탄산염 플랫폼, 상업운전 2023년.",
-    "sources": ["fcel-ir"], "asOf": "2025-11-01", "verified": true
+    "id": "fc-texas-75", "company": "fcel", "name": "텍사스 데이터센터 75 MW (용량 예약 계약)", "customer": "대형 데이터센터 운영사 (비공개)",
+    "state": "TX", "location": "approx", "lng": -97.74, "lat": 30.27, "mw": 75, "status": "announced", "year": 2026, "segment": "datacenter", "factory": "fc-torrington",
+    "note": "FuelCell 최초 Capacity Reservation Agreement(FY26 3분기 직후). 12.5 MW 블록 6기, 선수금 납부로 생산능력 우선권 확보. 위치는 텍사스 주 단위 근사.",
+    "sources": ["fc-q3-26"], "asOf": "2026-12-02", "verified": true
+  },
+  {
+    "id": "fc-fit-energy", "company": "fcel", "name": "Fit Energy 데이터센터 (최대 380 MW)", "customer": "Fit Energy USA",
+    "state": "PA", "location": "approx", "lng": -76.03, "lat": 41.18, "mw": 380, "status": "announced", "year": 2026, "segment": "datacenter", "factory": "fc-torrington",
+    "note": "2026-06-24 발표. 초기 30 MW는 선수금 확정, 이후 100·125·125 MW 3단계는 Fit Energy 선택권. 위치는 Fit Energy가 발표한 펜실베이니아 Newport Township 캠퍼스로 추정(미확정).",
+    "sources": ["fc-fit", "fc-q3-26"], "asOf": "2026-12-02", "verified": false
+  },
+  {
+    "id": "fc-diversified-dc", "company": "fcel", "name": "Diversified · TESIAC 애팔래치아 데이터센터 (최대 360 MW)", "customer": "Diversified Energy / TESIAC",
+    "state": "WV", "location": "approx", "lng": -80.95, "lat": 38.60, "mw": 360, "status": "announced", "year": 2025, "segment": "datacenter", "factory": "fc-torrington",
+    "note": "2025-03-10 발표. 버지니아·웨스트버지니아·켄터키 3개 사이트에 천연가스·탄광메탄(CMM) 기반 최대 360 MW, 2년 내 공급 목표. 지도 위치는 권역 근사.",
+    "sources": ["fc-diversified"], "asOf": "2026-12-02", "verified": true
+  },
+  {
+    "id": "fc-derby", "company": "fcel", "name": "Derby 연료전지 프로젝트", "customer": "Connecticut 재생에너지 조달",
+    "state": "CT", "location": "approx", "lng": -73.09, "lat": 41.32, "mw": 14.8, "status": "operating", "year": 2023, "segment": "utility", "factory": "fc-torrington",
+    "note": "SureSource 탄산염 플랫폼.",
+    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "fc-bridgeport", "company": "fcel", "name": "Bridgeport Fuel Cell Park", "customer": "Bridgeport Fuel Cell, LLC",
-    "state": "CT", "lng": -73.18, "lat": 41.18, "mw": 14.9, "status": "operating", "year": 2013, "segment": "utility", "factory": "fc-torrington",
+    "state": "CT", "location": "approx", "lng": -73.18, "lat": 41.18, "mw": 14.9, "status": "operating", "year": 2013, "segment": "utility", "factory": "fc-torrington",
     "note": "도심 부지형 연료전지 발전단지.",
-    "sources": ["fcel-web"], "asOf": "2025-11-01", "verified": true
+    "sources": ["fcel-web"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "fc-yaphank", "company": "fcel", "name": "LIPA Yaphank Fuel Cell Park", "customer": "PSEG Long Island / LIPA",
-    "state": "NY", "lng": -72.92, "lat": 40.84, "mw": 7.4, "status": "operating", "year": 2021, "segment": "utility", "factory": "fc-torrington",
+    "state": "NY", "location": "approx", "lng": -72.92, "lat": 40.84, "mw": 7.4, "status": "operating", "year": 2021, "segment": "utility", "factory": "fc-torrington",
     "note": "롱아일랜드 그리드 지원용.",
-    "sources": ["fcel-ir"], "asOf": "2025-11-01", "verified": true
+    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
   },
   {
-    "id": "fc-groton-navy", "company": "fcel", "name": "Naval Submarine Base New London", "customer": "U.S. Navy / CMEEC",
-    "state": "CT", "lng": -72.09, "lat": 41.39, "mw": 7.4, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
-    "note": "군 기지 에너지 회복력(resilience) 사례.",
-    "sources": ["fcel-ir"], "asOf": "2025-11-01", "verified": false
+    "id": "fc-groton-navy", "company": "fcel", "name": "Groton 프로젝트 (Naval Submarine Base New London)", "customer": "U.S. Navy / CMEEC",
+    "state": "CT", "location": "approx", "lng": -72.09, "lat": 41.39, "mw": 7.4, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
+    "note": "FY26 2분기 설비 업그레이드 결정으로 수리 중 출력 감소·손상차손 인식.",
+    "sources": ["fc-q2-26"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "fc-toyota-lb", "company": "fcel", "name": "Toyota Tri-gen (Port of Long Beach)", "customer": "Toyota",
-    "state": "CA", "lng": -118.21, "lat": 33.76, "mw": 2.3, "status": "operating", "year": 2023, "segment": "industrial", "factory": "fc-torrington",
+    "state": "CA", "location": "approx", "lng": -118.21, "lat": 33.76, "mw": 2.3, "status": "operating", "year": 2023, "segment": "industrial", "factory": "fc-torrington",
     "note": "바이오가스로 전력·수소·물을 동시 생산하는 트라이젠.",
-    "sources": ["fcel-ir"], "asOf": "2025-11-01", "verified": true
+    "sources": ["fcel-ir"], "asOf": "2026-12-02", "verified": false
   },
   {
     "id": "fc-tulare", "company": "fcel", "name": "Tulare BioMAX", "customer": "City of Tulare",
-    "state": "CA", "lng": -119.35, "lat": 36.20, "mw": 2.8, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
+    "state": "CA", "location": "approx", "lng": -119.35, "lat": 36.20, "mw": 2.8, "status": "operating", "year": 2022, "segment": "utility", "factory": "fc-torrington",
     "note": "하수처리장 바이오가스 연료.",
-    "sources": ["fcel-web"], "asOf": "2025-11-01", "verified": false
-  },
-  {
-    "id": "fc-pfizer", "company": "fcel", "name": "Pfizer Groton 연구소", "customer": "Pfizer",
-    "state": "CT", "lng": -72.07, "lat": 41.33, "mw": 5.6, "status": "operating", "year": 2016, "segment": "industrial", "factory": "fc-torrington",
-    "note": "열병합(CHP) 활용 산업 고객.",
-    "sources": ["fcel-web"], "asOf": "2025-11-01", "verified": false
-  },
-  {
-    "id": "fc-diversified-dc", "company": "fcel", "name": "Diversified Energy · TESIAC 데이터센터 전력 JV", "customer": "Diversified Energy / TESIAC",
-    "state": "WV", "lng": -80.95, "lat": 38.60, "mw": 360, "status": "announced", "year": 2025, "segment": "datacenter", "factory": "fc-torrington",
-    "note": "애팔래치아 가스 자원을 활용한 데이터센터용 연료전지 최대 360 MW 협력 발표. 지도 위치는 권역 근사, 세부 사이트 미공개.",
-    "sources": ["fcel-ir"], "asOf": "2025-11-01", "verified": false
+    "sources": ["fcel-web"], "asOf": "2026-12-02", "verified": false
   }
 ]

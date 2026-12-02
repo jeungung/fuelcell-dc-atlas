@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { factories, markets, series, sites, tech } from '../data';
+import { markets, series, sites, tech } from '../data';
 import { animation, gradient, makeChart, type EChartsOption } from '../charts/echarts';
 import { escapeHtml, fmtNum, prefersReducedMotion } from '../lib/format';
 
@@ -16,19 +16,71 @@ interface Kpi {
 }
 
 function kpis(): Kpi[] {
-  const be = series('be-revenue-annual').points.at(-1)!;
+  const beQ = series('be-revenue-quarterly').points.at(-1)!;
+  const beY = series('be-revenue-annual').points.find((p) => p.x === '2025')!;
   const fc = series('fc-revenue-annual').points.at(-1)!;
+  const queue = series('queue-total').points.at(-1)!;
+  const wait = series('queue-duration').points.at(-1)!;
   const dcPipeline = sites.filter((s) => s.segment === 'datacenter').reduce((s, x) => s + (x.mw ?? 0), 0);
-  const cap = factories.find((f) => f.id === 'be-newark')?.capacityMwYr ?? 0;
   return [
-    { label: '미국 DC 전력 소비 (2023)', value: 176, suffix: ' TWh', note: '전체 전력의 4.4% · LBNL', cls: 'c-dc' },
-    { label: '2028 전망 상한', value: 580, suffix: ' TWh', note: '저 시나리오 325 TWh · LBNL', cls: 'c-dc' },
-    { label: '계통연계 대기 (2023 말)', value: 2600, suffix: ' GW', note: '발전+저장 · LBNL Queued Up' },
-    { label: `Bloom 매출 (${be.x})`, value: be.y / 1000, digits: 2, prefix: '$', suffix: 'B', note: '10-K', cls: 'c-bloom' },
-    { label: 'Bloom 생산능력 목표', value: cap / 1000, digits: 0, suffix: ' GW/yr', note: '2026년 말 목표', cls: 'c-bloom', est: true },
-    { label: `FuelCell 매출 (${fc.x})`, value: fc.y, prefix: '$', suffix: 'M', note: '10월 결산 · 10-K', cls: 'c-fcel' },
-    { label: '데이터센터 연료전지 (본 DB)', value: dcPipeline, suffix: ' MW', note: '공개 용량 합계, 발표 포함', est: true },
+    { label: `Bloom 분기 매출 (${beQ.x})`, value: beQ.y / 1000, digits: 2, prefix: '$', suffix: 'B', note: '전년 대비 +138% · 8-K', cls: 'c-bloom' },
+    { label: 'Bloom 2026 매출 가이던스', value: 4.5, digits: 1, prefix: '$', suffix: 'B', note: '44–46억 달러 중간값 · Q3 상향', cls: 'c-bloom' },
+    { label: `Bloom 연매출 (${beY.x})`, value: beY.y / 1000, digits: 2, prefix: '$', suffix: 'B', note: '+37% · 총 백로그 약 $20B', cls: 'c-bloom' },
+    { label: `FuelCell 연매출 (${fc.x})`, value: fc.y, digits: 1, prefix: '$', suffix: 'M', note: '+41% · 10월 결산', cls: 'c-fcel' },
+    { label: 'FuelCell 데이터센터 파이프라인', value: 10, suffix: ' GW', note: 'FY26 3분기 기준 · 백로그 $3.6B', cls: 'c-fcel' },
+    { label: '미국 DC 전력 (2023)', value: 176, suffix: ' TWh', note: '전체의 4.4% → 2028 최대 580 TWh · LBNL', cls: 'c-dc' },
+    { label: `계통연계 대기 (${queue.x} 말)`, value: queue.y, suffix: ' GW', note: `신청→운전 중위 ${wait.y}개월 · LBNL` },
+    { label: '데이터센터 연료전지 (본 DB)', value: dcPipeline, suffix: ' MW', note: '계약·발표 공개 용량 합계(옵션 포함)', est: true },
   ];
+}
+
+interface Company {
+  key: 'bloom' | 'fcel';
+  name: string;
+  ticker: string;
+  rows: [string, string][];
+}
+
+const COMPANIES: Company[] = [
+  {
+    key: 'bloom',
+    name: 'Bloom Energy',
+    ticker: 'NYSE: BE · S&P 500',
+    rows: [
+      ['기술', '고체산화물 연료전지(SOFC) Energy Server · 전해조'],
+      ['본사 / 공장', 'San Jose, CA / Fremont, CA · Newark, DE'],
+      ['생산능력', '연 1 GW → 2 GW (2026년 말), 부지 최대 ~5 GW'],
+      ['최근 분기', 'Q3 2026 매출 $1,235.8M (+138%) · GAAP 매출총이익률 33.8%'],
+      ['2026 가이던스', '$4.4–4.6B (연중 3회 상향)'],
+      ['백로그', '총 ~$20B · 제품 ~$6B (2025년 말)'],
+      ['주요 고객', 'Oracle(최대 2.8 GW) · AEP(최대 1 GW) · NTT DATA(900 MW) · Equinix(100 MW+) · CoreWeave'],
+      ['자금', 'Brookfield 최대 $5B 배치 파트너십'],
+    ],
+  },
+  {
+    key: 'fcel',
+    name: 'FuelCell Energy',
+    ticker: 'NASDAQ: FCEL',
+    rows: [
+      ['기술', '용융탄산염(MCFC) 12.5 MW 블록 · 트라이젠(전력·수소·물) · SOFC/SOEC 개발'],
+      ['본사 / 공장', 'Danbury, CT / Torrington, CT · Calgary, AB'],
+      ['생산능력', 'Torrington 연 500 MW로 증설 (2028년 6월 목표, $200–275M)'],
+      ['최근 분기', 'Q3 FY2026 매출 $33.0M (−29%) · 순손실 $45.3M'],
+      ['FY2025', '매출 $158.2M (+41%) · 조정 EBITDA −$74.4M'],
+      ['백로그 / 현금', '약정·수주 $3.6B · 현금성 자산 $737.3M (FY26 3분기)'],
+      ['데이터센터', 'Fit Energy 최대 380 MW · 텍사스 75 MW 용량 예약 · 애팔래치아 360 MW 파트너십'],
+      ['파이프라인', '약 10 GW (FY2026)'],
+    ],
+  },
+];
+
+function renderCompanies() {
+  document.getElementById('companies')!.innerHTML = COMPANIES.map(
+    (c) => `<article class="company card spot reveal company--${c.key}">
+      <header><h3 class="c-${c.key}">${c.name}</h3><span class="badge badge--${c.key}">${c.ticker}</span></header>
+      <dl>${c.rows.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>
+    </article>`,
+  ).join('');
 }
 
 function renderKpis() {
@@ -89,26 +141,30 @@ const CHARTS: Record<string, () => EChartsOption> = {
   },
   rev: () => {
     const be = series('be-revenue-annual').points;
-    const fc = series('fc-revenue-annual').points;
+    const fcMap = new Map(series('fc-revenue-annual').points.map((p) => ['20' + p.x.slice(2), p.y]));
+    const years = be.map((p) => p.x.replace('G', ''));
+    const fc = years.map((y) => ({ y: fcMap.get(y) ?? null }));
     return {
       grid: { left: 50, right: 12, top: 36, bottom: 28 },
       legend: { top: 0, data: ['Bloom (CY)', 'FuelCell (FY)'] },
       tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => `$${v}M` },
-      xAxis: { type: 'category', data: be.map((d) => d.x) },
+      xAxis: { type: 'category', data: be.map((d) => (d.x.endsWith('G') ? `${d.x.slice(0, 4)}(G)` : d.x)) },
       yAxis: { type: 'log', min: 30 },
       series: [
         {
           name: 'Bloom (CY)',
           type: 'line',
-          data: be.map((d) => d.y),
+          data: be.map((d, i) => (i === be.length - 1 ? { value: d.y, itemStyle: { borderType: 'dashed', color: '#000', borderColor: '#34f5c5', borderWidth: 2 } } : d.y)),
           smooth: true,
           symbolSize: 7,
           lineStyle: { width: 3 },
           areaStyle: { color: gradient('rgba(52,245,197,0.25)', 'rgba(52,245,197,0)') },
+          label: { show: true, position: 'top', color: '#e8eaee', fontSize: 10, fontFamily: 'JetBrains Mono', formatter: (p: { value: number }) => (p.value >= 1000 ? `${(p.value / 1000).toFixed(1)}B` : `${p.value}`) },
         },
         {
           name: 'FuelCell (FY)',
           type: 'line',
+          connectNulls: false,
           data: fc.map((d) => d.y),
           smooth: true,
           symbolSize: 7,
@@ -119,16 +175,22 @@ const CHARTS: Record<string, () => EChartsOption> = {
     };
   },
   markets: () => {
-    const top = [...markets].sort((a, b) => b.mw['2030'] - a.mw['2030']).slice(0, 10).reverse();
+    const list = markets.filter((m) => m.cbre).sort((a, b) => a.cbre!.h1_2026 - b.cbre!.h1_2026);
     return {
-      grid: { left: 130, right: 20, top: 30, bottom: 24 },
-      legend: { top: 0, data: ['2025', '2030'] },
-      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${fmtNum(Number(v))} MW` },
+      grid: { left: 130, right: 56, top: 30, bottom: 24 },
+      legend: { top: 0, data: ['H2 2025', 'H1 2026'] },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${fmtNum(Number(v), 1)} MW` },
       xAxis: { type: 'value' },
-      yAxis: { type: 'category', data: top.map((m) => m.name) },
+      yAxis: { type: 'category', data: list.map((m) => m.name) },
       series: [
-        { name: '2025', type: 'bar', data: top.map((m) => m.mw['2025']), itemStyle: { color: '#8cbeff', borderRadius: [0, 4, 4, 0] }, barGap: '10%' },
-        { name: '2030', type: 'bar', data: top.map((m) => m.mw['2030']), itemStyle: { color: 'rgba(140,190,255,0.3)', borderColor: '#8cbeff', borderType: 'dashed', borderRadius: [0, 4, 4, 0] } },
+        { name: 'H2 2025', type: 'bar', data: list.map((m) => m.cbre!.h2_2025), itemStyle: { color: 'rgba(140,190,255,0.35)', borderRadius: [0, 4, 4, 0] }, barGap: '10%' },
+        {
+          name: 'H1 2026',
+          type: 'bar',
+          data: list.map((m) => m.cbre!.h1_2026),
+          itemStyle: { color: '#8cbeff', borderRadius: [0, 4, 4, 0] },
+          label: { show: true, position: 'right', color: '#e8eaee', fontSize: 10, fontFamily: 'JetBrains Mono', formatter: (p: { value: number }) => fmtNum(Math.round(p.value)) },
+        },
       ],
     };
   },
@@ -208,6 +270,7 @@ function renderTechTable() {
 
 export function initIndicators() {
   renderKpis();
+  renderCompanies();
   renderTechTable();
   document.querySelectorAll<HTMLElement>('#indicators [data-chart]').forEach((el) => {
     const build = CHARTS[el.dataset.chart!];

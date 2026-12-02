@@ -26,8 +26,11 @@ export interface Factory extends Sourced {
   state: string;
   lng: number;
   lat: number;
-  /** Annual manufacturing capacity, MW per year. */
+  /** Current annual manufacturing capacity, MW per year. */
   capacityMwYr: number | null;
+  /** Announced capacity target and its completion date (YYYY-MM). */
+  targetMwYr: number | null;
+  targetDate: string | null;
   note: string;
 }
 
@@ -36,9 +39,12 @@ export interface Site extends Sourced {
   company: Company;
   name: string;
   customer: string;
+  /** Two-letter state, or 'US' / 'Global' when the site is not disclosed. */
   state: string;
-  lng: number;
-  lat: number;
+  /** exact = known site; approx = city/region-level; undisclosed = not on the map. */
+  location: 'exact' | 'approx' | 'undisclosed';
+  lng: number | null;
+  lat: number | null;
   mw: number | null;
   status: Status;
   year: number;
@@ -71,6 +77,19 @@ export interface Market {
   lat: number;
   /** Estimated operating IT/critical capacity in MW at the given years. */
   mw: { '2015': number; '2020': number; '2025': number; '2030': number };
+  /** CBRE colocation inventory (MW), primary markets only. */
+  cbre?: { h2_2025: number; h1_2026: number };
+}
+
+export interface StateInfo {
+  abbr: string;
+  en: string;
+  ko: string;
+  lng: number;
+  lat: number;
+  /** Grid operator / market (ISO/RTO or vertically integrated). */
+  iso: string;
+  utility: string;
 }
 
 export interface TimelineEvent extends Sourced {

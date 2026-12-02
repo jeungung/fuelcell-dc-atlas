@@ -489,7 +489,7 @@ input[type='range']::-moz-range-thumb {
   letter-spacing: -0.03em;
 }
 
-.kpi span {
+.kpi > span {
   font-size: 12px;
   color: var(--text-faint);
 }
@@ -785,5 +785,244 @@ input[type='range']::-moz-range-thumb {
 @media (max-width: 860px) {
   .method {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── v2: map controls, states, companies ───────── */
+.select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-1);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.stat-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.explorer__panel {
+  gap: 14px;
+}
+
+.maplibregl-ctrl-group {
+  background: rgb(10 12 16 / 0.85) !important;
+  border: 1px solid var(--line-strong);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top-color: var(--line) !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.4);
+}
+
+.explorer__frame.is-light .maplibregl-ctrl-group {
+  background: #fff !important;
+}
+
+.explorer__frame.is-light .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: none;
+}
+
+.maplibregl-ctrl-scale {
+  background: rgb(0 0 0 / 0.55) !important;
+  color: var(--text-dim) !important;
+  border-color: var(--text-dim) !important;
+}
+
+.maplibregl-cooperative-gesture-screen {
+  font-family: var(--font-sans);
+  background: rgb(0 0 0 / 0.55) !important;
+}
+
+.state-tools {
+  margin: 28px 0 14px;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.state-card {
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, transform 0.3s var(--ease-out);
+  view-transition-name: none;
+}
+
+.state-card:hover {
+  border-color: rgb(255 255 255 / 0.28);
+  transform: translateY(-2px);
+}
+
+.state-card header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.state-card header > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.state-card header b {
+  display: block;
+  font-size: 16px;
+}
+
+.state-card header small {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.state-card__abbr {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.state-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.state-card dt {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.state-card dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.state-card__bar {
+  display: grid;
+  gap: 3px;
+}
+
+.state-card__bar i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.state-card__bar i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w-dc, 0%);
+  background: var(--dc);
+  box-shadow: 0 0 8px var(--dc);
+}
+
+.state-card__bar i:nth-child(2)::after {
+  width: var(--w-fc, 0%);
+  background: linear-gradient(90deg, var(--bloom), var(--fcel));
+}
+
+.state-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+.state-card p span {
+  color: var(--text-faint);
+  margin-right: 4px;
+}
+
+.companies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.company header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.company h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.company dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.company dt {
+  color: var(--text-dim);
+}
+
+.company dd {
+  margin: 0;
+}
+
+.company--bloom {
+  border-top: 2px solid rgb(var(--bloom-rgb) / 0.6);
+}
+
+.company--fcel {
+  border-top: 2px solid rgb(var(--fcel-rgb) / 0.6);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--dc);
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .companies {
+    grid-template-columns: 1fr;
+  }
+
+  .company dl {
+    grid-template-columns: 80px 1fr;
   }
 }

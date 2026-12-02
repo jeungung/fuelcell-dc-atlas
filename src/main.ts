@@ -74,7 +74,34 @@ function lazy(id: string, load: () => Promise<void>) {
 }
 
 lazy('story', async () => (await import('./sections/story')).initStory());
-lazy('explorer', async () => void (await import('./sections/explorer')).initExplorer());
+// The explorer is lazy; focus requests (state cards, table rows) wait for it and scroll to it.
+type Api = import('./sections/explorer').ExplorerApi;
+let resolveExplorer!: (a: Api) => void;
+const explorerReady = new Promise<Api>((r) => (resolveExplorer = r));
+let explorerLoading = false;
+function loadExplorer() {
+  if (explorerLoading) return;
+  explorerLoading = true;
+  import('./sections/explorer').then((m) => resolveExplorer(m.initExplorer()));
+}
+lazy('explorer', async () => loadExplorer());
+
+function scrollToExplorer() {
+  const el = document.getElementById('explorer')!;
+  if (lenis) lenis.scrollTo(el, { offset: -10 });
+  else el.scrollIntoView({ behavior: 'smooth' });
+}
+document.addEventListener('atlas:focus', (e) => {
+  const d = (e as CustomEvent<{ lng?: number; lat?: number; state?: string }>).detail;
+  loadExplorer();
+  scrollToExplorer();
+  explorerReady.then((api) => setTimeout(() => (d.state ? api.focusState(d.state) : api.focus(d.lng!, d.lat!, 9)), 700));
+});
+lazy('states', async () =>
+  (await import('./sections/states')).initStates((abbr) =>
+    document.dispatchEvent(new CustomEvent('atlas:focus', { detail: { state: abbr } })),
+  ),
+);
 lazy('indicators', async () => (await import('./sections/indicators')).initIndicators());
 
 window.addEventListener('load', () => ScrollTrigger.refresh());

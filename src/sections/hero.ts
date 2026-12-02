@@ -3,13 +3,15 @@ import { PathLayer, ScatterplotLayer } from '@deck.gl/layers';
 import type { IControl } from 'maplibre-gl';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
-import { campuses, factories, factoryById, sites, totalMarketMw, YEAR_MAX, YEAR_MIN } from '../data';
+import { campuses, factories, factoryById, mappedSites, sites, totalMarketMw, YEAR_MAX, YEAR_MIN, type MappedSite } from '../data';
 import { along, buildDensity, curve, type DensityPoint, type LngLat } from '../lib/geo';
 import { prefersReducedMotion, RGB } from '../lib/format';
-import { createMap, US_BOUNDS } from '../map/basemap';
-import type { Campus, Factory, Site } from '../types/data';
+import { createMap, stateLabels, US_BOUNDS } from '../map/basemap';
+import type { Campus, Factory } from '../types/data';
 
 gsap.registerPlugin(SplitText);
+
+type Site = MappedSite;
 
 interface Arc {
   site: Site;
@@ -32,6 +34,7 @@ export function initHero() {
   const wide = window.innerWidth > 860;
   const map = createMap({
     container,
+    basemap: 'minimal',
     bounds: US_BOUNDS,
     fitBoundsOptions: { padding: wide ? { top: 200, bottom: 40, left: window.innerWidth * 0.3, right: 30 } : 20 },
     interactive: false,
@@ -43,12 +46,15 @@ export function initHero() {
   map.addControl(overlay as unknown as IControl);
 
   const density = buildDensity(25);
-  const arcs: Arc[] = sites.map((s, i) => {
+  const arcs: Arc[] = mappedSites.map((s, i) => {
     const f = factoryById.get(s.factory)!;
     return { site: s, path: curve([f.lng, f.lat], [s.lng, s.lat]), color: RGB[s.company], seed: (i * 0.137) % 1 };
   });
 
   const state = { year: YEAR_MIN, time: 0 };
+  let zoom = map.getZoom();
+  map.on('resize', () => (zoom = map.getZoom()));
+  map.on('load', () => (zoom = map.getZoom()));
   let lastYearKey = -1;
   let visibleDensity: DensityPoint[] = [];
 
@@ -68,6 +74,7 @@ export function initHero() {
 
     overlay.setProps({
       layers: [
+        stateLabels(zoom),
         new ScatterplotLayer<DensityPoint>({
           id: 'dc-glow',
           data: visibleDensity,

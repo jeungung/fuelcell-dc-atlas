@@ -13,6 +13,7 @@ const markets = load('markets.json');
 const timeline = load('timeline.json');
 const series = load('series.json');
 const tech = load('tech.json');
+const states = load('states.json');
 
 const errors = [];
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -57,11 +58,17 @@ uniqueIds('tech', tech);
 for (const f of factories) {
   const w = `factory ${f.id}`;
   coords(w, f); sourced(w, f);
+  if (f.targetMwYr !== null && !/^\d{4}-\d{2}$/.test(f.targetDate ?? '')) fail(w, 'target needs targetDate YYYY-MM');
   if (!COMPANY.has(f.company)) fail(w, `bad company ${f.company}`);
 }
+const LOC = new Set(['exact', 'approx', 'undisclosed']);
 for (const s of sites) {
   const w = `site ${s.id}`;
-  coords(w, s); sourced(w, s);
+  if (!LOC.has(s.location)) fail(w, `bad location ${s.location}`);
+  if (s.location === 'undisclosed') {
+    if (s.lng !== null || s.lat !== null) fail(w, 'undisclosed site must have null coords');
+  } else coords(w, s);
+  sourced(w, s);
   if (!COMPANY.has(s.company)) fail(w, `bad company ${s.company}`);
   if (!STATUS.has(s.status)) fail(w, `bad status ${s.status}`);
   if (!SEGMENT.has(s.segment)) fail(w, `bad segment ${s.segment}`);
@@ -96,6 +103,13 @@ for (const s of series) {
   if (!s.points?.length) fail(w, 'no points');
   for (const p of s.points) if (typeof p.y !== 'number' || Number.isNaN(p.y)) fail(w, `bad point ${p.x}`);
 }
+const stateAbbrs = new Set(states.map((s) => s.abbr));
+for (const st of states) coords(`state ${st.abbr}`, st);
+for (const r of [...sites, ...campuses, ...markets]) {
+  if (!['US', 'Global'].includes(r.state) && !stateAbbrs.has(r.state)) fail(`record ${r.id}`, `unknown state ${r.state}`);
+}
+for (const m of markets) if (m.cbre && !(m.cbre.h1_2026 > 0 && m.cbre.h2_2025 > 0)) fail(`market ${m.id}`, 'bad cbre');
+
 for (const t of tech) {
   for (const [k, v] of Object.entries(t.scores)) if (!(v >= 1 && v <= 5)) fail(`tech ${t.id}`, `score ${k}=${v}`);
 }
@@ -109,6 +123,6 @@ if (errors.length) {
 }
 console.log(
   `✓ data ok — ${sources.length} sources, ${factories.length} factories, ${sites.length} sites, ` +
-    `${campuses.length} campuses, ${markets.length} markets, ${timeline.length} events, ${series.length} series ` +
+    `${campuses.length} campuses, ${markets.length} markets, ${states.length} states, ${timeline.length} events, ${series.length} series ` +
     `(${unverified}/${all.length} records flagged unverified)`,
 );

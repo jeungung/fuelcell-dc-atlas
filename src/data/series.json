@@ -2,26 +2,35 @@
   {
     "id": "be-revenue-annual", "label": "Bloom Energy 연간 매출", "unit": "$M",
     "points": [
-      { "x": "2019", "y": 785 }, { "x": "2020", "y": 794 }, { "x": "2021", "y": 972 },
-      { "x": "2022", "y": 1199 }, { "x": "2023", "y": 1333 }, { "x": "2024", "y": 1474 }
+      { "x": "2020", "y": 794 }, { "x": "2021", "y": 972 }, { "x": "2022", "y": 1199 },
+      { "x": "2023", "y": 1333 }, { "x": "2024", "y": 1474 }, { "x": "2025", "y": 2024 },
+      { "x": "2026G", "y": 4500, "verified": false }
     ],
-    "sources": ["bloom-sec"], "asOf": "2025-11-01", "verified": true
+    "sources": ["be-q4-25", "be-q3-26"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "be-revenue-quarterly", "label": "Bloom Energy 분기 매출", "unit": "$M",
     "points": [
-      { "x": "Q1'24", "y": 235 }, { "x": "Q2'24", "y": 336 }, { "x": "Q3'24", "y": 330 }, { "x": "Q4'24", "y": 572 },
-      { "x": "Q1'25", "y": 326 }, { "x": "Q2'25", "y": 401 }, { "x": "Q3'25", "y": 519 }
+      { "x": "Q1'24", "y": 235.3 }, { "x": "Q2'24", "y": 335.8 }, { "x": "Q3'24", "y": 330.4 }, { "x": "Q4'24", "y": 572.4 },
+      { "x": "Q1'25", "y": 326.0 }, { "x": "Q2'25", "y": 401.2 }, { "x": "Q3'25", "y": 519.0 }, { "x": "Q4'25", "y": 777.7 },
+      { "x": "Q1'26", "y": 751.1 }, { "x": "Q2'26", "y": 1065.4 }, { "x": "Q3'26", "y": 1235.8 }
     ],
-    "sources": ["bloom-sec", "bloom-ir"], "asOf": "2025-11-01", "verified": true
+    "sources": ["be-q3-26", "be-q2-26", "be-q1-26", "be-q4-25"], "asOf": "2026-12-02", "verified": true
   },
   {
-    "id": "fc-revenue-annual", "label": "FuelCell Energy 회계연도 매출 (FY, 10월 결산)", "unit": "$M",
+    "id": "fc-revenue-annual", "label": "FuelCell Energy 회계연도 매출 (10월 결산)", "unit": "$M",
     "points": [
-      { "x": "FY19", "y": 61 }, { "x": "FY20", "y": 71 }, { "x": "FY21", "y": 70 },
-      { "x": "FY22", "y": 131 }, { "x": "FY23", "y": 123 }, { "x": "FY24", "y": 112 }
+      { "x": "FY20", "y": 70.9 }, { "x": "FY21", "y": 69.6 }, { "x": "FY22", "y": 130.5 },
+      { "x": "FY23", "y": 123.4 }, { "x": "FY24", "y": 112.1 }, { "x": "FY25", "y": 158.2 }
     ],
-    "sources": ["fcel-sec"], "asOf": "2025-11-01", "verified": true
+    "sources": ["fc-fy25"], "asOf": "2026-12-02", "verified": true
+  },
+  {
+    "id": "fc-revenue-quarterly", "label": "FuelCell Energy 분기 매출", "unit": "$M",
+    "points": [
+      { "x": "Q4 FY25", "y": 55.0 }, { "x": "Q2 FY26", "y": 35.6 }, { "x": "Q3 FY26", "y": 33.0 }
+    ],
+    "sources": ["fc-fy25", "fc-q2-26", "fc-q3-26"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "dc-electricity", "label": "미국 데이터센터 전력 소비", "unit": "TWh",
@@ -29,36 +38,37 @@
       { "x": "2014", "y": 58 }, { "x": "2018", "y": 76 }, { "x": "2023", "y": 176 },
       { "x": "2028 (저)", "y": 325 }, { "x": "2028 (고)", "y": 580 }
     ],
-    "sources": ["lbnl-dc-2024"], "asOf": "2025-11-01", "verified": true
+    "sources": ["lbnl-dc-2024"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "queue-total", "label": "미국 계통연계 대기 용량 (발전+저장)", "unit": "GW",
     "points": [
-      { "x": "2021", "y": 1400 }, { "x": "2022", "y": 2030 }, { "x": "2023", "y": 2600 }, { "x": "2024", "y": 2300, "verified": false }
+      { "x": "2021", "y": 1400, "verified": false }, { "x": "2022", "y": 2020, "verified": false }, { "x": "2023", "y": 2600 }, { "x": "2024", "y": 2290 }, { "x": "2025", "y": 2061 }
     ],
-    "sources": ["lbnl-queues"], "asOf": "2025-11-01", "verified": true
+    "sources": ["lbnl-q26", "lbnl-q25", "lbnl-queues"], "asOf": "2026-12-02", "verified": true
   },
   {
-    "id": "queue-duration", "label": "연계 신청→상업운전 중위 소요기간", "unit": "년",
+    "id": "queue-duration", "label": "연계 신청→상업운전 중위 소요기간", "unit": "개월",
     "points": [
-      { "x": "2000–07", "y": 1.9 }, { "x": "2008–15", "y": 2.9, "verified": false }, { "x": "2018–23", "y": 5.0 }
+      { "x": "2008", "y": 22 }, { "x": "2015", "y": 36 }, { "x": "2025", "y": 61 }
     ],
-    "sources": ["lbnl-queues"], "asOf": "2025-11-01", "verified": true
+    "sources": ["lbnl-q26"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "henry-hub", "label": "Henry Hub 천연가스 연평균", "unit": "$/MMBtu",
     "points": [
-      { "x": "2019", "y": 2.56 }, { "x": "2020", "y": 2.03 }, { "x": "2021", "y": 3.89 },
-      { "x": "2022", "y": 6.45 }, { "x": "2023", "y": 2.53 }, { "x": "2024", "y": 2.19 }
+      { "x": "2020", "y": 2.03 }, { "x": "2021", "y": 3.89 }, { "x": "2022", "y": 6.45 },
+      { "x": "2023", "y": 2.53 }, { "x": "2024", "y": 2.19 }, { "x": "2025", "y": 3.52 }
     ],
-    "sources": ["eia-hh"], "asOf": "2025-11-01", "verified": true
+    "sources": ["eia-hh"], "asOf": "2026-12-02", "verified": true
   },
   {
     "id": "industrial-price", "label": "미국 산업용 평균 전기요금", "unit": "¢/kWh",
     "points": [
-      { "x": "2019", "y": 6.81 }, { "x": "2020", "y": 6.67 }, { "x": "2021", "y": 7.18 },
-      { "x": "2022", "y": 8.32 }, { "x": "2023", "y": 8.04, "verified": false }, { "x": "2024", "y": 8.15, "verified": false }
+      { "x": "2020", "y": 6.67, "verified": false }, { "x": "2021", "y": 7.18, "verified": false },
+      { "x": "2022", "y": 8.32, "verified": false }, { "x": "2023", "y": 8.04, "verified": false },
+      { "x": "2024", "y": 8.13 }, { "x": "2025", "y": 8.62 }
     ],
-    "sources": ["eia-price"], "asOf": "2025-11-01", "verified": true
+    "sources": ["eia-price"], "asOf": "2026-12-02", "verified": true
   }
 ]

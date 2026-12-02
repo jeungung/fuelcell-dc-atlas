@@ -22,6 +22,7 @@
       <nav class="nav__links" aria-label="섹션">
         <a href="#story">스토리</a>
         <a href="#explorer">지도</a>
+        <a href="#states">주별 현황</a>
         <a href="#indicators">지표</a>
         <a href="#deals">딜 타임라인</a>
         <a href="#projects">프로젝트</a>
@@ -86,23 +87,23 @@
             </li>
             <li class="step" data-step="1">
               <p class="eyebrow">Chapter 02 · Bottleneck</p>
-              <h2 class="h2">줄 서 있는 <span class="c-dc">2,600 GW</span>.</h2>
-              <p class="lede">미국 계통연계 대기열은 2023년 말 약 2.6 TW로, 현재 전체 발전설비보다 큽니다. 신청부터 상업운전까지 중위 기간은 약 5년. 데이터센터의 시간표와 맞지 않습니다.</p>
+              <h2 class="h2">연결까지 <span class="c-dc">61개월</span>.</h2>
+              <p class="lede">LBNL에 따르면 미국 계통연계 대기열은 2023년 말 약 2,600 GW로 정점을 찍고 2025년 말 2,061 GW로 줄었지만, 2025년에 준공된 프로젝트는 신청부터 상업운전까지 중위 61개월이 걸렸습니다(2008년 22개월). 데이터센터의 시간표와 맞지 않습니다.</p>
             </li>
             <li class="step" data-step="2">
               <p class="eyebrow">Chapter 03 · Bloom Energy</p>
-              <h2 class="h2"><span class="c-bloom">Bloom</span>, 공장을 두 배로.</h2>
-              <p class="lede">SOFC 서버를 수개월 안에 현장에 세울 수 있다는 점이 하이퍼스케일러와 유틸리티(AEP)를 끌어들였습니다. 매출은 2024년 14.7억 달러, 2025년 3분기에는 전년 동기 대비 약 57% 성장했고, 생산능력은 2026년 말 2 GW/년을 목표로 합니다.</p>
+              <h2 class="h2"><span class="c-bloom">Bloom</span>, 분기 매출 10억 달러 시대.</h2>
+              <p class="lede">2025년 매출 20.2억 달러(+37%)에 이어 2026년 3분기 매출은 12.4억 달러(+138%)를 기록했고 연간 가이던스는 44–46억 달러로 올라갔습니다. Oracle(최대 2.8 GW), AEP(최대 1 GW), NTT DATA(900 MW), Brookfield(최대 50억 달러)가 뒤를 받치고, Fremont 공장은 연 1 GW에서 2 GW로 증설 중입니다.</p>
             </li>
             <li class="step" data-step="3">
               <p class="eyebrow">Chapter 04 · FuelCell Energy</p>
               <h2 class="h2"><span class="c-fcel">FuelCell</span>, 유틸리티에서 데이터센터로.</h2>
-              <p class="lede">코네티컷 Torrington 공장의 탄산염(MCFC) 플랫폼으로 유틸리티·산업 현장을 쌓아온 FuelCell은 2025년 애팔래치아 가스 자원과 결합한 최대 360 MW 데이터센터 전력 협력을 발표하며 방향을 틀었습니다.</p>
+              <p class="lede">코네티컷 Torrington의 탄산염(MCFC) 플랫폼으로 유틸리티·산업 현장을 쌓아온 FuelCell은 애팔래치아 360 MW 파트너십(2025-03), Fit Energy 최대 380 MW(2026-06), 텍사스 75 MW 첫 용량 예약(2026-09)으로 데이터센터에 진입했습니다. 매출은 아직 분기 3,300만 달러 수준이지만 파이프라인은 약 10 GW, Torrington은 2028년까지 연 500 MW로 증설합니다.</p>
             </li>
             <li class="step" data-step="4">
               <p class="eyebrow">Chapter 05 · Economics</p>
               <h2 class="h2">연료는 <span class="c-fcel">가스</span>, 경쟁자는 <span class="c-dc">시간</span>.</h2>
-              <p class="lede">온사이트 연료전지의 운영비는 천연가스 가격에 연동됩니다. 2022년 급등 이후 Henry Hub가 안정되며 산업용 전기요금 대비 경쟁력이 개선됐고, ‘전력까지 걸리는 시간’이 가장 비싼 비용이 됐습니다.</p>
+              <p class="lede">온사이트 연료전지의 운영비는 천연가스 가격에 연동됩니다. Henry Hub는 2024년 역대 최저(실질) $2.19에서 2025년 $3.52로 올랐고, 같은 기간 산업용 전기요금도 8.13¢에서 8.62¢/kWh로 상승했습니다. 결국 ‘전력까지 걸리는 시간’이 가장 비싼 비용입니다.</p>
             </li>
           </ol>
         </div>
@@ -118,6 +119,18 @@
           <div id="explorer-map" class="explorer__map" data-lenis-prevent></div>
           <aside class="explorer__panel" data-lenis-prevent>
             <div class="panel__group">
+              <h3>지도 스타일</h3>
+              <div class="chips" id="ex-basemap">
+                <button class="chip" aria-pressed="true" data-key="dark">다크</button>
+                <button class="chip" aria-pressed="false" data-key="streets">일반 지도</button>
+                <button class="chip" aria-pressed="false" data-key="satellite">위성</button>
+              </div>
+            </div>
+            <div class="panel__group">
+              <h3><label for="ex-state">주(州) 이동</label></h3>
+              <select id="ex-state" class="select"></select>
+            </div>
+            <div class="panel__group">
               <h3>회사 / 대상</h3>
               <div class="chips" id="ex-companies">
                 <button class="chip c-bloom" aria-pressed="true" data-key="bloom"><span class="dot"></span>Bloom</button>
@@ -132,6 +145,7 @@
                 <button class="chip" aria-pressed="false" data-key="heat">히트맵</button>
                 <button class="chip" aria-pressed="true" data-key="arcs">공급 아크</button>
                 <button class="chip" aria-pressed="true" data-key="factories">공장</button>
+                <button class="chip" aria-pressed="true" data-key="labels">주·사이트 이름</button>
               </div>
             </div>
             <div class="panel__group">
@@ -148,9 +162,26 @@
             </div>
             <div class="panel__stats" id="ex-stats"></div>
             <div class="panel__detail" id="ex-detail">
-              <p class="panel__hint">지도의 점을 클릭하면 상세 정보가 표시됩니다.</p>
+              <p class="panel__hint">점을 클릭하면 해당 위치로 확대되고 상세 정보가 표시됩니다. 지도 확대/축소는 ⌘/Ctrl + 스크롤 또는 두 손가락.</p>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- ───────── STATES ───────── -->
+      <section id="states" class="section">
+        <div class="section__inner">
+          <p class="eyebrow">State Atlas</p>
+          <h2 class="h2 reveal">주(州)별 데이터센터 · 연료전지 현황</h2>
+          <p class="lede reveal">어느 주에 수요가 몰리고, 누가 전력을 공급하는지. 카드를 누르면 지도가 그 주로 이동합니다. 전력시장(ISO/RTO)과 주요 유틸리티를 함께 표시해 EPC·개발 검토의 출발점으로 쓸 수 있습니다.</p>
+          <div class="state-tools">
+            <div class="chips" id="st-sort">
+              <button class="chip" aria-pressed="true" data-key="dc">DC 용량순</button>
+              <button class="chip" aria-pressed="false" data-key="fc">연료전지 MW순</button>
+              <button class="chip" aria-pressed="false" data-key="name">이름순</button>
+            </div>
+          </div>
+          <div class="state-grid" id="state-grid"></div>
         </div>
       </section>
 
@@ -160,10 +191,11 @@
           <p class="eyebrow">Indicators</p>
           <h2 class="h2 reveal">투자자 · 엔지니어 · EPC를 위한 지표</h2>
           <div class="kpis" id="kpis"></div>
+          <div class="companies" id="companies"></div>
           <div class="charts">
             <div class="card spot chart-card reveal"><h3>Bloom 분기 매출 <small>$M</small></h3><div class="chart" data-chart="be-q"></div></div>
-            <div class="card spot chart-card reveal"><h3>연간 매출 비교 <small>$M</small></h3><div class="chart" data-chart="rev"></div></div>
-            <div class="card spot chart-card reveal"><h3>시장별 DC 용량 <small>MW · 추정</small></h3><div class="chart" data-chart="markets"></div></div>
+            <div class="card spot chart-card reveal"><h3>연간 매출 비교 <small>$M · 로그 스케일 · 2026은 가이던스 중간값</small></h3><div class="chart" data-chart="rev"></div></div>
+            <div class="card spot chart-card reveal"><h3>시장별 코로케이션 재고 <small>MW · CBRE H2 2025 → H1 2026</small></h3><div class="chart" data-chart="markets"></div></div>
             <div class="card spot chart-card reveal"><h3>가스 vs 전기요금</h3><div class="chart" data-chart="energy"></div></div>
             <div class="card spot chart-card chart-card--wide reveal">
               <h3>온사이트 전력 기술 비교 <small>편집자 정성평가 1–5</small></h3>
@@ -219,7 +251,8 @@
               <h3>읽는 법</h3>
               <ul>
                 <li>모든 레코드는 출처와 기준일(asOf)을 가집니다. 수치·위치가 1차 출처로 재확인되지 않은 항목은 <span class="badge badge--est">추정</span>으로 표시합니다.</li>
-                <li>히어로·지도의 데이터센터 점구름은 <b>시장별 추정 용량을 25 MW 단위로 분산한 시각화</b>이며 실제 시설 위치가 아닙니다.</li>
+                <li>히어로·지도의 데이터센터 점구름은 <b>시장별 추정 용량을 25 MW 단위로 분산한 시각화</b>이며 실제 시설 위치가 아닙니다. 시장 추정치는 CBRE 코로케이션 재고(H2 2025·H1 2026)를 하한 앵커로 삼고 하이퍼스케일 자가 구축분을 더한 편집 추정입니다.</li>
+                <li>사이트 위치는 <b>확인(흰 테두리)</b>·<b>근사(도시/권역)</b>·<b>비공개(지도 미표시, 표·합계에만 포함)</b> 세 단계로 구분합니다.</li>
                 <li>공급 경로(아크)는 회사별 제조 거점과 프로젝트를 잇는 개념적 연결입니다.</li>
                 <li>투자 판단용 자료가 아닙니다. 최신 수치는 각 사 공시(10-K/10-Q)를 확인하세요.</li>
               </ul>
@@ -232,8 +265,8 @@
 
     <footer class="footer">
       <div class="section__inner">
-        <span>FuelCell × Data Center Atlas · 데이터 기준일 <span class="mono">2025-11</span></span>
-        <span>Basemap © <a href="https://carto.com/attributions">CARTO</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>
+        <span>FuelCell × Data Center Atlas · 데이터 기준일 <span class="mono">2026-12-02</span></span>
+        <span>Basemap © <a href="https://carto.com/attributions">CARTO</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Imagery © Esri</span>
       </div>
     </footer>
 

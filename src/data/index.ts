@@ -1,4 +1,4 @@
-import type { Campus, Factory, Market, Series, Site, Source, TechProfile, TimelineEvent } from '../types/data';
+import type { Campus, Factory, Market, Series, Site, Source, StateInfo, TechProfile, TimelineEvent } from '../types/data';
 import sourcesJson from './sources.json';
 import factoriesJson from './factories.json';
 import sitesJson from './sites.json';
@@ -7,6 +7,7 @@ import marketsJson from './markets.json';
 import timelineJson from './timeline.json';
 import seriesJson from './series.json';
 import techJson from './tech.json';
+import statesJson from './states.json';
 
 export const sources = sourcesJson as Source[];
 export const factories = factoriesJson as Factory[];
@@ -16,6 +17,12 @@ export const markets = marketsJson as Market[];
 export const timeline = timelineJson as TimelineEvent[];
 export const seriesList = seriesJson as Series[];
 export const tech = techJson as TechProfile[];
+export const states = statesJson as StateInfo[];
+export const stateByAbbr = new Map(states.map((s) => [s.abbr, s]));
+
+/** Sites that can be drawn on the map (undisclosed locations are table-only). */
+export type MappedSite = Site & { lng: number; lat: number };
+export const mappedSites = sites.filter((s): s is MappedSite => s.lng !== null && s.lat !== null);
 
 export const factoryById = new Map(factories.map((f) => [f.id, f]));
 export const sourceById = new Map(sources.map((s) => [s.id, s]));

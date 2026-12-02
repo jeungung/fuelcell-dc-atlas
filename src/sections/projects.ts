@@ -1,4 +1,4 @@
-import { campuses, factoryById, sites, sourceById } from '../data';
+import { campuses, factoryById, sites, sourceById, stateByAbbr } from '../data';
 import { COMPANY_LABEL, escapeHtml, fmtMw, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
 
 interface Row {
@@ -15,13 +15,20 @@ interface Row {
   verified: boolean;
   source: string;
   sourceUrl: string;
+  where: string;
+  lng: number | null;
+  lat: number | null;
 }
+
+const LOC_LABEL = { exact: '확인', approx: '근사', undisclosed: '비공개' } as const;
+const stateName = (abbr: string) => (stateByAbbr.get(abbr) ? `${stateByAbbr.get(abbr)!.ko} (${abbr})` : abbr === 'US' ? '미국 (비공개)' : abbr === 'Global' ? '글로벌' : abbr);
 
 const COLUMNS: { key: keyof Row; label: string; num?: boolean }[] = [
   { key: 'org', label: '회사/운영사' },
   { key: 'name', label: '프로젝트' },
   { key: 'customer', label: '고객' },
   { key: 'state', label: '주' },
+  { key: 'where', label: '위치' },
   { key: 'mw', label: '용량', num: true },
   { key: 'status', label: '상태' },
   { key: 'year', label: '연도', num: true },
@@ -47,6 +54,9 @@ function rows(): Row[] {
       verified: s.verified,
       source: src.publisher,
       sourceUrl: src.url,
+      where: LOC_LABEL[s.location],
+      lng: s.lng,
+      lat: s.lat,
     };
   });
   const fromCampuses: Row[] = campuses.map((c) => {
@@ -65,6 +75,9 @@ function rows(): Row[] {
       verified: c.verified,
       source: src.publisher,
       sourceUrl: src.url,
+      where: '확인',
+      lng: c.lng,
+      lat: c.lat,
     };
   });
   return [...fromSites, ...fromCampuses];
@@ -94,7 +107,7 @@ export function initProjects() {
     const q = search.value.trim().toLowerCase();
     return all
       .filter((r) => kind === 'all' || r.kind === kind)
-      .filter((r) => !q || [r.org, r.name, r.customer, r.state, r.segment, r.supply].join(' ').toLowerCase().includes(q))
+      .filter((r) => !q || [r.org, r.name, r.customer, r.state, stateName(r.state), r.segment, r.supply].join(' ').toLowerCase().includes(q))
       .sort((a, b) => {
         const x = a[sortKey];
         const y = b[sortKey];
@@ -116,7 +129,8 @@ export function initProjects() {
           <td><span class="badge ${r.kind === 'campus' ? '' : 'badge--' + r.kind}">${escapeHtml(r.org)}</span></td>
           <td class="wrap">${escapeHtml(r.name)}${r.verified ? '' : ' <span class="badge badge--est">추정</span>'}</td>
           <td class="wrap">${escapeHtml(r.customer)}</td>
-          <td>${r.state}</td>
+          <td>${escapeHtml(stateName(r.state))}</td>
+          <td>${r.lng !== null ? `<button class="link-btn" data-lng="${r.lng}" data-lat="${r.lat}">${r.where} · 지도 ↗</button>` : r.where}</td>
           <td class="num">${fmtMw(r.mw)}</td>
           <td>${r.status}</td>
           <td class="num">${r.year}</td>
@@ -131,6 +145,11 @@ export function initProjects() {
   }
 
   table.addEventListener('click', (e) => {
+    const go = (e.target as HTMLElement).closest<HTMLElement>('[data-lng]');
+    if (go) {
+      document.dispatchEvent(new CustomEvent('atlas:focus', { detail: { lng: Number(go.dataset.lng), lat: Number(go.dataset.lat) } }));
+      return;
+    }
     const th = (e.target as HTMLElement).closest('th');
     if (!th) return;
     const key = th.dataset.key as keyof Row;
