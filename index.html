@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FuelCell × Data Center Atlas</title>
+    <meta name="description" content="Bloom Energy와 FuelCell Energy의 공급망 확장, 그리고 미국 전역 AI 데이터센터 확산을 지도와 지표로 추적합니다." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="FuelCell × Data Center Atlas" />
+    <meta property="og:description" content="AI 데이터센터 전력 병목과 연료전지(Bloom·FuelCell) 공급망을 한눈에." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Ccircle cx='12' cy='16' r='5' fill='%2334f5c5'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23ff9f43' fill-opacity='.85'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#hero">FC<b>×</b>DC <i>ATLAS</i></a>
+      <nav class="nav__links" aria-label="섹션">
+        <a href="#story">스토리</a>
+        <a href="#explorer">지도</a>
+        <a href="#indicators">지표</a>
+        <a href="#deals">딜 타임라인</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#sources">출처</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ───────── HERO ───────── -->
+      <section id="hero" class="hero" aria-label="데이터센터 확산 지도">
+        <div id="hero-map" class="hero__map" aria-hidden="true"></div>
+        <div class="hero__vignette" aria-hidden="true"></div>
+
+        <div class="hero__copy">
+          <p class="eyebrow">Fuel Cells × AI Data Centers · 2010 – 2030</p>
+          <h1 class="hero__title" data-split>
+            AI가 전력을 삼킨다.<br />
+            <span class="c-bloom">연료전지</span>가 그 틈을 메운다.
+          </h1>
+          <p class="lede">
+            계통 연결을 기다리는 데 5년. 데이터센터는 기다리지 않는다.
+            <span class="c-bloom">Bloom Energy</span>와 <span class="c-fcel">FuelCell Energy</span>의 공급망이
+            미국 전역의 AI 데이터센터로 뻗어 나가는 과정을 추적합니다.
+          </p>
+        </div>
+
+        <div class="hero__hud">
+          <div class="hud__year mono" aria-live="polite"><span id="hero-year">2010</span></div>
+          <dl class="hud__stats">
+            <div><dt>추정 DC 용량 <span class="badge badge--est">추정</span></dt><dd class="mono"><span id="hero-gw">0</span> GW</dd></div>
+            <div><dt class="c-bloom">Bloom 사이트</dt><dd class="mono" id="hero-be">0</dd></div>
+            <div><dt class="c-fcel">FuelCell 사이트</dt><dd class="mono" id="hero-fc">0</dd></div>
+          </dl>
+          <div class="hud__controls">
+            <button class="btn" id="hero-play" aria-label="재생/일시정지">❚❚</button>
+            <input id="hero-range" type="range" min="2010" max="2030" step="0.01" value="2010" aria-label="연도" />
+          </div>
+        </div>
+
+        <ul class="hero__legend" aria-label="범례">
+          <li><span class="sw sw--dc"></span>데이터센터 용량 (시장 추정, 25 MW/점)</li>
+          <li><span class="sw sw--campus"></span>주요 AI 캠퍼스</li>
+          <li><span class="sw sw--bloom"></span>Bloom 공급 경로</li>
+          <li><span class="sw sw--fcel"></span>FuelCell 공급 경로</li>
+        </ul>
+
+        <a class="hero__scroll" href="#story" aria-label="아래로 스크롤"><span></span></a>
+      </section>
+
+      <!-- ───────── STORY ───────── -->
+      <section id="story" class="section story">
+        <div class="section__inner story__grid">
+          <div class="story__sticky">
+            <div class="story__chart card" id="story-chart" role="img" aria-label="챕터별 차트"></div>
+            <p class="story__caption mono" id="story-caption"></p>
+          </div>
+          <ol class="story__steps">
+            <li class="step" data-step="0">
+              <p class="eyebrow">Chapter 01 · Demand</p>
+              <h2 class="h2">데이터센터 전력, <span class="c-dc">3배</span>로.</h2>
+              <p class="lede">LBNL에 따르면 미국 데이터센터는 2023년 176 TWh(전체 전력의 4.4%)를 썼고, 2028년에는 325–580 TWh(6.7–12%)까지 늘어날 수 있습니다. AI 가속기가 그 증가분의 대부분을 이끕니다.</p>
+            </li>
+            <li class="step" data-step="1">
+              <p class="eyebrow">Chapter 02 · Bottleneck</p>
+              <h2 class="h2">줄 서 있는 <span class="c-dc">2,600 GW</span>.</h2>
+              <p class="lede">미국 계통연계 대기열은 2023년 말 약 2.6 TW로, 현재 전체 발전설비보다 큽니다. 신청부터 상업운전까지 중위 기간은 약 5년. 데이터센터의 시간표와 맞지 않습니다.</p>
+            </li>
+            <li class="step" data-step="2">
+              <p class="eyebrow">Chapter 03 · Bloom Energy</p>
+              <h2 class="h2"><span class="c-bloom">Bloom</span>, 공장을 두 배로.</h2>
+              <p class="lede">SOFC 서버를 수개월 안에 현장에 세울 수 있다는 점이 하이퍼스케일러와 유틸리티(AEP)를 끌어들였습니다. 매출은 2024년 14.7억 달러, 2025년 3분기에는 전년 동기 대비 약 57% 성장했고, 생산능력은 2026년 말 2 GW/년을 목표로 합니다.</p>
+            </li>
+            <li class="step" data-step="3">
+              <p class="eyebrow">Chapter 04 · FuelCell Energy</p>
+              <h2 class="h2"><span class="c-fcel">FuelCell</span>, 유틸리티에서 데이터센터로.</h2>
+              <p class="lede">코네티컷 Torrington 공장의 탄산염(MCFC) 플랫폼으로 유틸리티·산업 현장을 쌓아온 FuelCell은 2025년 애팔래치아 가스 자원과 결합한 최대 360 MW 데이터센터 전력 협력을 발표하며 방향을 틀었습니다.</p>
+            </li>
+            <li class="step" data-step="4">
+              <p class="eyebrow">Chapter 05 · Economics</p>
+              <h2 class="h2">연료는 <span class="c-fcel">가스</span>, 경쟁자는 <span class="c-dc">시간</span>.</h2>
+              <p class="lede">온사이트 연료전지의 운영비는 천연가스 가격에 연동됩니다. 2022년 급등 이후 Henry Hub가 안정되며 산업용 전기요금 대비 경쟁력이 개선됐고, ‘전력까지 걸리는 시간’이 가장 비싼 비용이 됐습니다.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ───────── EXPLORER ───────── -->
+      <section id="explorer" class="explorer" aria-label="인터랙티브 지도">
+        <div class="explorer__head section__inner">
+          <p class="eyebrow">Explorer</p>
+          <h2 class="h2">공급망 × 데이터센터 지도</h2>
+        </div>
+        <div class="explorer__frame">
+          <div id="explorer-map" class="explorer__map" data-lenis-prevent></div>
+          <aside class="explorer__panel" data-lenis-prevent>
+            <div class="panel__group">
+              <h3>회사 / 대상</h3>
+              <div class="chips" id="ex-companies">
+                <button class="chip c-bloom" aria-pressed="true" data-key="bloom"><span class="dot"></span>Bloom</button>
+                <button class="chip c-fcel" aria-pressed="true" data-key="fcel"><span class="dot"></span>FuelCell</button>
+                <button class="chip c-dc" aria-pressed="true" data-key="campus"><span class="dot"></span>AI 캠퍼스</button>
+              </div>
+            </div>
+            <div class="panel__group">
+              <h3>레이어</h3>
+              <div class="chips" id="ex-layers">
+                <button class="chip" aria-pressed="true" data-key="hex">3D 용량 기둥</button>
+                <button class="chip" aria-pressed="false" data-key="heat">히트맵</button>
+                <button class="chip" aria-pressed="true" data-key="arcs">공급 아크</button>
+                <button class="chip" aria-pressed="true" data-key="factories">공장</button>
+              </div>
+            </div>
+            <div class="panel__group">
+              <h3>상태</h3>
+              <div class="chips" id="ex-status">
+                <button class="chip" aria-pressed="true" data-key="operating">운영</button>
+                <button class="chip" aria-pressed="true" data-key="construction">건설</button>
+                <button class="chip" aria-pressed="true" data-key="announced">발표</button>
+              </div>
+            </div>
+            <div class="panel__group">
+              <h3>연도 <span class="mono" id="ex-year-label">2025</span></h3>
+              <input id="ex-year" type="range" min="2010" max="2030" step="1" value="2025" aria-label="지도 연도" />
+            </div>
+            <div class="panel__stats" id="ex-stats"></div>
+            <div class="panel__detail" id="ex-detail">
+              <p class="panel__hint">지도의 점을 클릭하면 상세 정보가 표시됩니다.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ───────── INDICATORS ───────── -->
+      <section id="indicators" class="section">
+        <div class="section__inner">
+          <p class="eyebrow">Indicators</p>
+          <h2 class="h2 reveal">투자자 · 엔지니어 · EPC를 위한 지표</h2>
+          <div class="kpis" id="kpis"></div>
+          <div class="charts">
+            <div class="card spot chart-card reveal"><h3>Bloom 분기 매출 <small>$M</small></h3><div class="chart" data-chart="be-q"></div></div>
+            <div class="card spot chart-card reveal"><h3>연간 매출 비교 <small>$M</small></h3><div class="chart" data-chart="rev"></div></div>
+            <div class="card spot chart-card reveal"><h3>시장별 DC 용량 <small>MW · 추정</small></h3><div class="chart" data-chart="markets"></div></div>
+            <div class="card spot chart-card reveal"><h3>가스 vs 전기요금</h3><div class="chart" data-chart="energy"></div></div>
+            <div class="card spot chart-card chart-card--wide reveal">
+              <h3>온사이트 전력 기술 비교 <small>편집자 정성평가 1–5</small></h3>
+              <div class="tech">
+                <div class="chart" data-chart="tech"></div>
+                <div class="tech__table" id="tech-table"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────── DEALS (horizontal) ───────── -->
+      <section id="deals" class="deals" aria-label="딜 타임라인">
+        <div class="deals__pin">
+          <div class="deals__head section__inner">
+            <p class="eyebrow">Deal Flow</p>
+            <h2 class="h2">계약이 지도를 바꾼다</h2>
+          </div>
+          <div class="deals__track" id="deals-track"></div>
+        </div>
+      </section>
+
+      <!-- ───────── PROJECTS ───────── -->
+      <section id="projects" class="section">
+        <div class="section__inner">
+          <p class="eyebrow">Projects</p>
+          <h2 class="h2 reveal">프로젝트 데이터베이스</h2>
+          <div class="table-tools">
+            <input id="pj-search" type="search" placeholder="검색: 고객, 주, 운영사…" aria-label="프로젝트 검색" />
+            <div class="chips" id="pj-filter">
+              <button class="chip" aria-pressed="true" data-key="all">전체</button>
+              <button class="chip c-bloom" aria-pressed="false" data-key="bloom">Bloom</button>
+              <button class="chip c-fcel" aria-pressed="false" data-key="fcel">FuelCell</button>
+              <button class="chip c-dc" aria-pressed="false" data-key="campus">AI 캠퍼스</button>
+            </div>
+            <button class="btn" id="pj-csv">CSV 다운로드</button>
+          </div>
+          <div class="table-wrap" data-lenis-prevent>
+            <table class="table" id="pj-table"></table>
+          </div>
+          <p class="table-note" id="pj-count"></p>
+        </div>
+      </section>
+
+      <!-- ───────── SOURCES ───────── -->
+      <section id="sources" class="section">
+        <div class="section__inner">
+          <p class="eyebrow">Methodology &amp; Sources</p>
+          <h2 class="h2 reveal">출처와 방법론</h2>
+          <div class="method reveal">
+            <div class="card">
+              <h3>읽는 법</h3>
+              <ul>
+                <li>모든 레코드는 출처와 기준일(asOf)을 가집니다. 수치·위치가 1차 출처로 재확인되지 않은 항목은 <span class="badge badge--est">추정</span>으로 표시합니다.</li>
+                <li>히어로·지도의 데이터센터 점구름은 <b>시장별 추정 용량을 25 MW 단위로 분산한 시각화</b>이며 실제 시설 위치가 아닙니다.</li>
+                <li>공급 경로(아크)는 회사별 제조 거점과 프로젝트를 잇는 개념적 연결입니다.</li>
+                <li>투자 판단용 자료가 아닙니다. 최신 수치는 각 사 공시(10-K/10-Q)를 확인하세요.</li>
+              </ul>
+            </div>
+            <div class="card"><h3>출처 목록</h3><ol class="sources" id="sources-list"></ol></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="section__inner">
+        <span>FuelCell × Data Center Atlas · 데이터 기준일 <span class="mono">2025-11</span></span>
+        <span>Basemap © <a href="https://carto.com/attributions">CARTO</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

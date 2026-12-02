@@ -1,0 +1,26 @@
+[
+  {
+    "id": "be-fremont", "company": "bloom", "name": "Bloom Fremont 공장", "city": "Fremont", "state": "CA",
+    "lng": -121.96, "lat": 37.49, "capacityMwYr": null,
+    "note": "캘리포니아 제조 거점. 회사 전체 생산능력은 Newark 항목 참조.",
+    "sources": ["bloom-sec"], "asOf": "2025-11-01", "verified": true
+  },
+  {
+    "id": "be-newark", "company": "bloom", "name": "Bloom Newark 공장", "city": "Newark", "state": "DE",
+    "lng": -75.75, "lat": 39.67, "capacityMwYr": 2000,
+    "note": "회사 전체 연간 생산능력을 2026년 말까지 약 2 GW/yr로 확대 계획 (약 1 GW/yr에서 두 배).",
+    "sources": ["bloom-ir"], "asOf": "2025-11-01", "verified": false
+  },
+  {
+    "id": "fc-torrington", "company": "fcel", "name": "FuelCell Torrington 공장", "city": "Torrington", "state": "CT",
+    "lng": -73.12, "lat": 41.83, "capacityMwYr": 100,
+    "note": "탄산염(MCFC) 모듈 생산. 연 100 MW 수준, 증설 여력 보유로 공시.",
+    "sources": ["fcel-sec"], "asOf": "2025-11-01", "verified": false
+  },
+  {
+    "id": "fc-calgary", "company": "fcel", "name": "FuelCell Calgary 기술센터", "city": "Calgary", "state": "AB (Canada)",
+    "lng": -114.03, "lat": 51.08, "capacityMwYr": null,
+    "note": "고체산화물(SOFC/SOEC) 개발·생산 거점.",
+    "sources": ["fcel-sec"], "asOf": "2025-11-01", "verified": true
+  }
+]

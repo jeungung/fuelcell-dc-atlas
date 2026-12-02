@@ -1,0 +1,35 @@
+/* Single source of truth for design tokens. RGB values mirror src/lib/format.ts → RGB. */
+:root {
+  color-scheme: dark;
+
+  --bg: #000;
+  --bg-1: #07080a;
+  --bg-2: #0e1014;
+  --bg-3: #161a20;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+
+  --text: #e8eaee;
+  --text-dim: #9aa1ad;
+  --text-faint: #5d6470;
+
+  --bloom: #34f5c5;
+  --bloom-rgb: 52 245 197;
+  --fcel: #ff9f43;
+  --fcel-rgb: 255 159 67;
+  --dc: #8cbeff;
+  --dc-rgb: 140 190 255;
+  --warn: #ffd166;
+  --danger: #ff5d73;
+
+  --font-sans: 'Inter', 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1320px;
+  --nav-h: 60px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,16 @@
+[
+  { "id": "bloom-ir", "label": "Bloom Energy 보도자료·IR", "publisher": "Bloom Energy", "url": "https://investor.bloomenergy.com/" },
+  { "id": "bloom-news", "label": "Bloom Energy Newsroom", "publisher": "Bloom Energy", "url": "https://www.bloomenergy.com/newsroom/" },
+  { "id": "bloom-sec", "label": "Bloom Energy 10-K / 10-Q (SEC EDGAR)", "publisher": "U.S. SEC", "url": "https://www.sec.gov/edgar/search/#/entityName=Bloom%2520Energy" },
+  { "id": "fcel-ir", "label": "FuelCell Energy 보도자료·IR", "publisher": "FuelCell Energy", "url": "https://investor.fce.com/" },
+  { "id": "fcel-web", "label": "FuelCell Energy 프로젝트 소개", "publisher": "FuelCell Energy", "url": "https://www.fuelcellenergy.com/" },
+  { "id": "fcel-sec", "label": "FuelCell Energy 10-K (SEC EDGAR)", "publisher": "U.S. SEC", "url": "https://www.sec.gov/edgar/search/#/entityName=FuelCell%2520Energy" },
+  { "id": "aep", "label": "AEP 보도자료 (Bloom 연료전지 계약)", "publisher": "American Electric Power", "url": "https://www.aep.com/news" },
+  { "id": "lbnl-dc-2024", "label": "2024 United States Data Center Energy Usage Report", "publisher": "Lawrence Berkeley National Laboratory", "url": "https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report" },
+  { "id": "lbnl-queues", "label": "Queued Up: Characteristics of Power Plants Seeking Transmission Interconnection", "publisher": "Lawrence Berkeley National Laboratory", "url": "https://emp.lbl.gov/queues" },
+  { "id": "eia-hh", "label": "Henry Hub Natural Gas Spot Price", "publisher": "U.S. EIA", "url": "https://www.eia.gov/dnav/ng/hist/rngwhhda.htm" },
+  { "id": "eia-price", "label": "Electricity Data Browser — Average retail price (industrial)", "publisher": "U.S. EIA", "url": "https://www.eia.gov/electricity/data/browser/" },
+  { "id": "company-announcements", "label": "각 사 공식 발표 (운영사 보도자료·지자체 승인 문서)", "publisher": "각 운영사", "url": "https://www.google.com/search?q=data+center+campus+announcement" },
+  { "id": "market-estimates", "label": "시장별 용량 근사치 — 공개 시장보고서(CBRE·JLL 등) 범위를 참고한 시각화용 추정", "publisher": "본 사이트 편집", "url": "https://www.cbre.com/insights/reports/north-america-data-center-trends" },
+  { "id": "editorial", "label": "편집자 정성 평가 (벤더 공개 스펙 기반)", "publisher": "본 사이트 편집", "url": "https://www.bloomenergy.com/technology/" }
+]

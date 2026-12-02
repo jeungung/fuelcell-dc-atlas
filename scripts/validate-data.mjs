@@ -1,0 +1,114 @@
+// Data integrity checks: run with `npm test`.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const dir = fileURLToPath(new URL('../src/data/', import.meta.url));
+const load = (f) => JSON.parse(readFileSync(dir + f, 'utf8'));
+
+const sources = load('sources.json');
+const factories = load('factories.json');
+const sites = load('sites.json');
+const campuses = load('campuses.json');
+const markets = load('markets.json');
+const timeline = load('timeline.json');
+const series = load('series.json');
+const tech = load('tech.json');
+
+const errors = [];
+const fail = (where, msg) => errors.push(`${where}: ${msg}`);
+const sourceIds = new Set(sources.map((s) => s.id));
+const factoryIds = new Set(factories.map((f) => f.id));
+
+function uniqueIds(name, list) {
+  const seen = new Set();
+  for (const r of list) {
+    if (!r.id) fail(name, 'record without id');
+    else if (seen.has(r.id)) fail(name, `duplicate id ${r.id}`);
+    seen.add(r.id);
+  }
+}
+
+// Continental US + Canada bounding box (Calgary factory lives in Canada).
+function coords(where, r) {
+  if (typeof r.lng !== 'number' || typeof r.lat !== 'number') return fail(where, 'missing lng/lat');
+  if (r.lng < -170 || r.lng > -60 || r.lat < 18 || r.lat > 60) fail(where, `coords out of range (${r.lng}, ${r.lat})`);
+}
+
+function sourced(where, r) {
+  if (!Array.isArray(r.sources) || r.sources.length === 0) fail(where, 'no sources');
+  for (const s of r.sources ?? []) if (!sourceIds.has(s)) fail(where, `unknown source ${s}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.asOf ?? '')) fail(where, `bad asOf ${r.asOf}`);
+  if (typeof r.verified !== 'boolean') fail(where, 'verified must be boolean');
+}
+
+const STATUS = new Set(['operating', 'construction', 'announced']);
+const SEGMENT = new Set(['datacenter', 'utility', 'industrial', 'commercial']);
+const COMPANY = new Set(['bloom', 'fcel']);
+
+for (const s of sources) if (!/^https:\/\//.test(s.url)) fail(`source ${s.id}`, 'url must be https');
+uniqueIds('sources', sources);
+uniqueIds('factories', factories);
+uniqueIds('sites', sites);
+uniqueIds('campuses', campuses);
+uniqueIds('markets', markets);
+uniqueIds('series', series);
+uniqueIds('tech', tech);
+
+for (const f of factories) {
+  const w = `factory ${f.id}`;
+  coords(w, f); sourced(w, f);
+  if (!COMPANY.has(f.company)) fail(w, `bad company ${f.company}`);
+}
+for (const s of sites) {
+  const w = `site ${s.id}`;
+  coords(w, s); sourced(w, s);
+  if (!COMPANY.has(s.company)) fail(w, `bad company ${s.company}`);
+  if (!STATUS.has(s.status)) fail(w, `bad status ${s.status}`);
+  if (!SEGMENT.has(s.segment)) fail(w, `bad segment ${s.segment}`);
+  if (!factoryIds.has(s.factory)) fail(w, `unknown factory ${s.factory}`);
+  const fac = factories.find((f) => f.id === s.factory);
+  if (fac && fac.company !== s.company) fail(w, 'factory belongs to the other company');
+  if (s.mw !== null && !(s.mw > 0)) fail(w, 'mw must be positive or null');
+  if (s.year < 2000 || s.year > 2035) fail(w, `year ${s.year}`);
+}
+for (const c of campuses) {
+  const w = `campus ${c.id}`;
+  coords(w, c); sourced(w, c);
+  if (!STATUS.has(c.status)) fail(w, `bad status ${c.status}`);
+  if (c.mw !== null && !(c.mw > 0)) fail(w, 'mw must be positive or null');
+}
+for (const m of markets) {
+  const w = `market ${m.id}`;
+  coords(w, m);
+  const ys = ['2015', '2020', '2025', '2030'].map((y) => m.mw?.[y]);
+  if (ys.some((v) => typeof v !== 'number' || v < 0)) fail(w, 'mw keyframes missing/negative');
+  for (let i = 1; i < ys.length; i++) if (ys[i] < ys[i - 1]) fail(w, 'capacity should not shrink over time');
+}
+for (const [i, e] of timeline.entries()) {
+  const w = `timeline[${i}]`;
+  sourced(w, e);
+  if (!/^\d{4}-\d{2}$/.test(e.date)) fail(w, `bad date ${e.date}`);
+  if (i > 0 && e.date < timeline[i - 1].date) fail(w, 'timeline not sorted');
+}
+for (const s of series) {
+  const w = `series ${s.id}`;
+  sourced(w, s);
+  if (!s.points?.length) fail(w, 'no points');
+  for (const p of s.points) if (typeof p.y !== 'number' || Number.isNaN(p.y)) fail(w, `bad point ${p.x}`);
+}
+for (const t of tech) {
+  for (const [k, v] of Object.entries(t.scores)) if (!(v >= 1 && v <= 5)) fail(`tech ${t.id}`, `score ${k}=${v}`);
+}
+
+const all = [...factories, ...sites, ...campuses, ...timeline, ...series];
+const unverified = all.filter((r) => r.verified === false).length;
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} data error(s):\n  ` + errors.join('\n  '));
+  process.exit(1);
+}
+console.log(
+  `✓ data ok — ${sources.length} sources, ${factories.length} factories, ${sites.length} sites, ` +
+    `${campuses.length} campuses, ${markets.length} markets, ${timeline.length} events, ${series.length} series ` +
+    `(${unverified}/${all.length} records flagged unverified)`,
+);

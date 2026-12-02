@@ -46,16 +46,16 @@
 | 영역 | 선택 | 이유 |
 |---|---|---|
 | 빌드 | **Vite + TypeScript** | 빠르고 정적 배포 쉬움 |
-| UI 프레임워크 | **Astro** (아일랜드) 또는 순수 Vite — Phase 1에서 확정 | 콘텐츠+인터랙티브 혼합에 적합 |
+| UI 프레임워크 | **순수 Vite + TS** (확정) | 단일 페이지·인터랙티브 위주라 프레임워크 불필요 |
 | 지도 | **MapLibre GL JS** (+ globe 프로젝션) | 무료, 다크 벡터 타일 |
 | 대용량 시각화 | **deck.gl 9.x** (ScatterplotLayer, ArcLayer, HexagonLayer, TripsLayer, HeatmapLayer) | 확산·아크·펄스 이펙트 GPU 처리 |
 | 모션 | **GSAP 3.13+** (ScrollTrigger, SplitText, MorphSVG — 전부 무료화) | 스크롤리텔링 |
 | 스무스 스크롤 | **Lenis** | GSAP와 연동 |
-| 차트 | **ECharts 6** 또는 **Observable Plot** — Phase 1에서 확정 | 다크테마, 대시보드 |
+| 차트 | **ECharts 6** (확정, 모듈 임포트) | 다크테마, 대시보드 |
 | 3D/쉐이더 (옵션) | **Three.js (WebGPU renderer)** 히어로 파티클 | 최신 이펙트 |
 | 페이지 전환 | **View Transitions API** | 네이티브 |
-| 지도 타일 | OpenFreeMap / Protomaps(PMTiles) 다크 스타일 | 무료, 키 불필요 |
-| 배포 | **GitHub Pages** (Actions) 또는 Vercel | 정적 |
+| 지도 타일 | CARTO dark-matter (확정, 실패 시 검정 폴백) | 무료, 키 불필요 |
+| 배포 | **GitHub Pages** (Actions, 확정) | 정적 |
 
 **디자인 토큰:** 배경 `#000`/`#0a0a0a`, 텍스트 `#e6e6e6`, Bloom 강조 그린/시안 계열, FuelCell 강조 앰버/오렌지 계열, 데이터센터 화이트-블루 글로우. 폰트: Inter / JetBrains Mono(숫자).
 
@@ -64,7 +64,7 @@
 ## 4. 데이터 전략
 
 - **원칙: 수치를 지어내지 않는다.** 모든 레코드에 `source`(URL) + `asOf`(날짜) 필수. 미검증 값은 `verified:false`로 두고 UI에 "추정" 뱃지.
-- 저장 위치: `public/data/*.json` / `*.geojson` (정적). 스키마는 `src/types/data.ts`.
+- 저장 위치: `src/data/*.json` (번들, 확정). 스키마는 `src/types/data.ts`, 검증은 `npm test`.
 - 파일 목록 (예정):
   - `datacenters.geojson` — 이름, 운영사, 주, 좌표, MW, 상태, 연도
   - `bloom_sites.geojson`, `fcel_sites.geojson` — 고객, MW, 상태, 발표일

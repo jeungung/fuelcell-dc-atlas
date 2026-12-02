@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sofc", "name": "SOFC (Bloom)", "efficiency": "전기효율 약 53–65% (벤더 공개, LHV)",
+    "deploy": "모듈 단위, 수개월 내 배치 사례 다수", "fuel": "천연가스 · 바이오가스 · 수소",
+    "note": "고온(약 700–800°C) 고체산화물. 연소 없음 → NOx·SOx 극미량.",
+    "scores": { "efficiency": 5, "speed": 5, "localEmissions": 5, "modularity": 5, "fuelFlex": 4 }
+  },
+  {
+    "id": "mcfc", "name": "MCFC 탄산염 (FuelCell)", "efficiency": "전기효율 약 47%, CHP 시 총효율 최대 ~80–90%",
+    "deploy": "MW급 모듈, 유틸리티·산업 현장", "fuel": "천연가스 · 바이오가스, 수소·탄소포집 트라이젠",
+    "note": "약 650°C 용융탄산염. 열 회수·탄소포집 연계 강점.",
+    "scores": { "efficiency": 4, "speed": 3, "localEmissions": 5, "modularity": 4, "fuelFlex": 5 }
+  },
+  {
+    "id": "recip", "name": "가스엔진 (Recip)", "efficiency": "전기효율 약 40–45%",
+    "deploy": "검증된 공급망, 수개월~1년", "fuel": "천연가스",
+    "note": "연소 기반 → 배출 규제·허가 부담.",
+    "scores": { "efficiency": 3, "speed": 4, "localEmissions": 2, "modularity": 4, "fuelFlex": 2 }
+  },
+  {
+    "id": "turbine", "name": "가스터빈 (단순사이클)", "efficiency": "전기효율 약 35–40%",
+    "deploy": "대형 터빈 납기 수년 (2025년 기준 백로그)", "fuel": "천연가스",
+    "note": "대용량이지만 납기·허가 리스크.",
+    "scores": { "efficiency": 2, "speed": 2, "localEmissions": 2, "modularity": 2, "fuelFlex": 2 }
+  },
+  {
+    "id": "grid", "name": "그리드 연계", "efficiency": "계통 평균 (발전원 혼합)",
+    "deploy": "주요 시장 연계 대기 3–7년", "fuel": "—",
+    "note": "가장 저렴할 수 있으나 시간이 병목.",
+    "scores": { "efficiency": 3, "speed": 1, "localEmissions": 4, "modularity": 1, "fuelFlex": 3 }
+  }
+]

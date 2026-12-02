@@ -1,0 +1,59 @@
+import type { Campus, Factory, Market, Series, Site, Source, TechProfile, TimelineEvent } from '../types/data';
+import sourcesJson from './sources.json';
+import factoriesJson from './factories.json';
+import sitesJson from './sites.json';
+import campusesJson from './campuses.json';
+import marketsJson from './markets.json';
+import timelineJson from './timeline.json';
+import seriesJson from './series.json';
+import techJson from './tech.json';
+
+export const sources = sourcesJson as Source[];
+export const factories = factoriesJson as Factory[];
+export const sites = sitesJson as Site[];
+export const campuses = campusesJson as Campus[];
+export const markets = marketsJson as Market[];
+export const timeline = timelineJson as TimelineEvent[];
+export const seriesList = seriesJson as Series[];
+export const tech = techJson as TechProfile[];
+
+export const factoryById = new Map(factories.map((f) => [f.id, f]));
+export const sourceById = new Map(sources.map((s) => [s.id, s]));
+
+export function series(id: string): Series {
+  const s = seriesList.find((x) => x.id === id);
+  if (!s) throw new Error(`unknown series ${id}`);
+  return s;
+}
+
+export const YEAR_MIN = 2010;
+export const YEAR_MAX = 2030;
+const KEY_YEARS = [2010, 2015, 2020, 2025, 2030] as const;
+
+/** Estimated market capacity (MW) at a fractional year, linear between keyframes. 2010 ≈ 55% of 2015. */
+export function marketMw(m: Market, year: number): number {
+  const v = [m.mw['2015'] * 0.55, m.mw['2015'], m.mw['2020'], m.mw['2025'], m.mw['2030']];
+  if (year <= KEY_YEARS[0]) return v[0];
+  for (let i = 1; i < KEY_YEARS.length; i++) {
+    if (year <= KEY_YEARS[i]) {
+      const t = (year - KEY_YEARS[i - 1]) / (KEY_YEARS[i] - KEY_YEARS[i - 1]);
+      return v[i - 1] + (v[i] - v[i - 1]) * t;
+    }
+  }
+  return v[v.length - 1];
+}
+
+/** Inverse of marketMw: the year at which a market first reaches `mw`. */
+export function yearMarketReaches(m: Market, mw: number): number {
+  let lo = YEAR_MIN - 5;
+  let hi = YEAR_MAX;
+  if (marketMw(m, YEAR_MIN) >= mw) return YEAR_MIN - 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (marketMw(m, mid) >= mw) hi = mid;
+    else lo = mid;
+  }
+  return hi;
+}
+
+export const totalMarketMw = (year: number) => markets.reduce((s, m) => s + marketMw(m, year), 0);

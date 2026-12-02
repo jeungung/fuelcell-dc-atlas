@@ -1,0 +1,16 @@
+[
+  {"date":"2008-07","company":"bloom","title":"첫 상업 고객 (Google)","detail":"Bloom Energy Server 첫 상업 설치.","sources":["bloom-news"],"asOf":"2025-11-01","verified":false},
+  {"date":"2012-06","company":"bloom","title":"Apple Maiden 데이터센터 10 MW","detail":"데이터센터 온사이트 연료전지의 초기 대형 사례.","sources":["bloom-news"],"asOf":"2025-11-01","verified":false},
+  {"date":"2013-01","company":"bloom","title":"eBay 유타 데이터센터","detail":"연료전지를 주전원으로 사용하는 데이터센터.","sources":["bloom-news"],"asOf":"2025-11-01","verified":false},
+  {"date":"2013-12","company":"fcel","title":"Bridgeport Fuel Cell Park 14.9 MW","detail":"당시 북미 최대급 연료전지 단지.","sources":["fcel-web"],"asOf":"2025-11-01","verified":true},
+  {"date":"2018-07","company":"bloom","title":"NYSE 상장 (BE)","detail":"Bloom Energy 기업공개.","sources":["bloom-sec"],"asOf":"2025-11-01","verified":true},
+  {"date":"2023-05","company":"fcel","title":"Toyota Tri-gen 가동","detail":"전력·수소·물 동시 생산 (Port of Long Beach).","sources":["fcel-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2023-12","company":"fcel","title":"Derby 14.8 MW 상업운전","detail":"코네티컷 유틸리티 규모 프로젝트.","sources":["fcel-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2024-07","company":"bloom","title":"CoreWeave AI 데이터센터 전력","detail":"일리노이 HPC 데이터센터 온사이트 공급.","sources":["bloom-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2024-11","company":"bloom","title":"AEP, 최대 1 GW 구매 약정","detail":"유틸리티가 데이터센터 고객용으로 연료전지를 대량 조달한 첫 사례.","sources":["aep","bloom-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2024-12","company":"market","title":"LBNL: DC 전력 2028년 최대 12%","detail":"2023년 176 TWh(4.4%) → 2028년 325–580 TWh 전망.","sources":["lbnl-dc-2024"],"asOf":"2025-11-01","verified":true},
+  {"date":"2025-02","company":"bloom","title":"Equinix 누적 100 MW+","detail":"미국 19개 데이터센터로 확대.","sources":["bloom-ir"],"asOf":"2025-11-01","verified":true},
+  {"date":"2025-07","company":"bloom","title":"Oracle OCI 데이터센터 전력","detail":"선별 OCI 데이터센터에 온사이트 연료전지 공급, 신속 배치 강조.","sources":["bloom-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2025-08","company":"fcel","title":"데이터센터 전력 JV 최대 360 MW","detail":"Diversified Energy·TESIAC와 애팔래치아 데이터센터 대상 협력.","sources":["fcel-ir"],"asOf":"2025-11-01","verified":false},
+  {"date":"2025-10","company":"bloom","title":"Brookfield 50억 달러 파트너십","detail":"AI 팩토리 전력 공급을 위한 전략적 투자 프레임워크.","sources":["bloom-ir"],"asOf":"2025-11-01","verified":false}
+]
