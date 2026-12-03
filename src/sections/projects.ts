@@ -1,4 +1,4 @@
-import { campuses, factories, factoryById, seriesList as series, sites, sourceById, stateByAbbr, timeline } from '../data';
+import { campuses, factories, factoryById, markets, seriesList as series, sites, sourceById, stateByAbbr, timeline } from '../data';
 import { COMPANY_LABEL, escapeHtml, fmtMw, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
 
 interface Row {
@@ -185,14 +185,14 @@ export function initProjects() {
 
 export function initSources() {
   const used = new Map<string, number>();
-  const records = [...factories, ...sites, ...campuses, ...timeline, ...series];
+  const records = [...factories, ...sites, ...campuses, ...markets, ...timeline, ...series];
   for (const r of records) for (const s of r.sources) used.set(s, (used.get(s) ?? 0) + 1);
   const ok = records.filter((r) => r.verified).length;
   const asOf = records.map((r) => r.asOf).sort().at(-1);
   const summary = document.getElementById('sources-summary');
   if (summary)
     summary.innerHTML = `<b class="mono">${ok}/${records.length}</b> 레코드 1차 출처 대조 완료 · 출처 <b class="mono">${sourceById.size}</b>건 · 기준일 <span class="mono">${asOf}</span>
-      <small>공장 ${factories.length} · 사이트 ${sites.length} · 캠퍼스 ${campuses.length} · 타임라인 ${timeline.length} · 시계열 ${series.length}. 시장별 연도 추이(점구름)만 편집 추정치입니다.</small>`;
+      <small>공장 ${factories.length} · 사이트 ${sites.length} · 캠퍼스 ${campuses.length} · DC 시장 ${markets.length} · 타임라인 ${timeline.length} · 시계열 ${series.length}. 편집 추정치는 없습니다. 시장 재고는 CBRE·JLL 보고서의 공개치만 쓰고, 두 보고 시점 사이만 직선으로 잇습니다.</small>`;
   document.getElementById('sources-list')!.innerHTML = [...sourceById.values()]
     .map(
       (s) =>

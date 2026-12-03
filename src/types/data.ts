@@ -68,15 +68,29 @@ export interface Campus extends Sourced {
   note: string;
 }
 
-/** Market-level data-center capacity. Illustrative estimates — see sources.json `market-estimates`. */
+/** A published colocation-inventory figure for one market at one report period. */
+export interface MarketPoint {
+  /** Report period end, YYYY-MM (H1 → -06, H2 → -12). */
+  date: string;
+  mw: number;
+  /** One basis per market so the series stays comparable. */
+  basis: 'CBRE' | 'JLL';
+  source: string;
+}
+
+/** Market-level colocation inventory, published figures only (CBRE / JLL market reports). */
 export interface Market {
   id: string;
   name: string;
   state: string;
   lng: number;
   lat: number;
-  /** Estimated operating IT/critical capacity in MW at the given years. */
-  mw: { '2015': number; '2020': number; '2025': number; '2030': number };
+  /** Published inventory points, oldest first. Empty when no report publishes the market. */
+  points: MarketPoint[];
+  note?: string;
+  sources: string[];
+  asOf: string;
+  verified: boolean;
   /** CBRE colocation inventory (MW), primary markets only. */
   cbre?: { h2_2025: number; h1_2026: number };
 }

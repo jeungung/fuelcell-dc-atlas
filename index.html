@@ -52,7 +52,7 @@
         <div class="hero__hud">
           <div class="hud__year mono" aria-live="polite"><span id="hero-year">2010</span></div>
           <dl class="hud__stats">
-            <div><dt>추정 DC 용량 <span class="badge badge--est">추정</span></dt><dd class="mono"><span id="hero-gw">0</span> GW</dd></div>
+            <div><dt>코로케이션 재고 <small>CBRE·JLL</small></dt><dd class="mono"><span id="hero-gw">0</span> GW</dd></div>
             <div><dt class="c-bloom">Bloom 사이트</dt><dd class="mono" id="hero-be">0</dd></div>
             <div><dt class="c-fcel">FuelCell 사이트</dt><dd class="mono" id="hero-fc">0</dd></div>
           </dl>
@@ -63,7 +63,7 @@
         </div>
 
         <ul class="hero__legend" aria-label="범례">
-          <li><span class="sw sw--dc"></span>데이터센터 용량 (시장 추정, 25 MW/점)</li>
+          <li><span class="sw sw--dc"></span>코로케이션 재고 (CBRE·JLL 공개치, 25 MW/점)</li>
           <li><span class="sw sw--campus"></span>주요 AI 캠퍼스</li>
           <li><span class="sw sw--bloom"></span>Bloom 공급 경로</li>
           <li><span class="sw sw--fcel"></span>FuelCell 공급 경로</li>
@@ -258,7 +258,8 @@
               <h3>읽는 법</h3>
               <ul>
                 <li>모든 레코드는 출처와 기준일(asOf)을 가집니다. 수치·위치가 1차 출처로 재확인되지 않은 항목은 <span class="badge badge--est">추정</span>으로 표시합니다.</li>
-                <li>히어로·지도의 데이터센터 점구름은 <b>시장별 추정 용량을 25 MW 단위로 분산한 시각화</b>이며 실제 시설 위치가 아닙니다. 시장 추정치는 CBRE 코로케이션 재고(H2 2025·H1 2026)를 하한 앵커로 삼고 하이퍼스케일 자가 구축분을 더한 편집 추정입니다.</li>
+                <li>히어로·지도의 데이터센터 점구름은 <b>시장별 코로케이션 재고 공개치를 25 MW 단위로 분산한 시각화</b>이며 실제 시설 위치가 아닙니다. 주요 7개 시장은 CBRE(H2 2025·H1 2026, Hillsboro는 H2 2021 포함), 그 밖의 시장은 JLL Midyear 2025(뉴저지는 JLL 2020 연말 포함)를 씁니다. 한 시장 안에서는 한 기관 수치만 쓰고, 첫 보고 시점 이전은 0, 두 보고 시점 사이는 직선으로 잇고, 최신 보고 이후는 그대로 유지합니다.</li>
+                <li>코로케이션 재고에는 하이퍼스케일 자가 구축분이 빠져 있습니다. 이는 AI 캠퍼스 레이어(공개 발표 용량)로 따로 표시합니다. 아이오와·오마하·애빌린·멤피스 등 17개 시장은 CBRE·JLL 공개치가 없어 점구름 없이 캠퍼스만 보입니다.</li>
                 <li>사이트 위치는 <b>확인(흰 테두리)</b>·<b>근사(도시/권역)</b>·<b>비공개(지도 미표시, 표·합계에만 포함)</b> 세 단계로 구분합니다.</li>
                 <li>공급 경로(아크)는 회사별 제조 거점과 프로젝트를 잇는 개념적 연결입니다.</li>
                 <li>투자 판단용 자료가 아닙니다. 최신 수치는 각 사 공시(10-K/10-Q)를 확인하세요.</li>

@@ -3,7 +3,8 @@ import { ArcLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers';
 import { HeatmapLayer, HexagonLayer } from '@deck.gl/aggregation-layers';
 import type { PickingInfo } from '@deck.gl/core';
 import type { IControl } from 'maplibre-gl';
-import { campuses, factories, factoryById, mappedSites, markets, sites, sourceById, stateByAbbr, states, totalMarketMw, type MappedSite } from '../data';
+import { campuses, factories, factoryById, mappedSites, markets, periodLabel, sites, sourceById, stateByAbbr, states, totalMarketMw, type MappedSite } from '../data';
+import type { Market } from '../types/data';
 import { buildDensity, type DensityPoint } from '../lib/geo';
 import { COMPANY_LABEL, escapeHtml, fmtMw, RGB, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
 import { createMap, isLightBasemap, KO_FONT, maplibregl, stateLabels, US_BOUNDS, type Basemap } from '../map/basemap';
@@ -83,6 +84,18 @@ function detailHtml(d: Picked): string {
     <p>${escapeHtml(d.note)}</p>${sourceLinks(d.sources)}</div>`;
 }
 
+function marketHtml(m: Market): string {
+  const rows = m.points
+    .map((p) => `<dt>${p.basis} ${periodLabel(p.date)}</dt><dd class="mono">${fmtMw(Math.round(p.mw))}</dd>`)
+    .join('');
+  return `<div class="detail">
+    <span class="badge">DC 시장 · 코로케이션 재고</span>
+    <h4>${escapeHtml(m.name)}</h4>
+    <dl><dt>주</dt><dd>${escapeHtml(stateLine(m.state))}</dd>${rows || '<dt>재고</dt><dd>공개치 없음</dd>'}</dl>
+    ${m.note ? `<p>${escapeHtml(m.note)}</p>` : ''}
+    <p class="stat-note">CBRE·JLL 보고서 공개치. 하이퍼스케일 자가 구축분은 포함하지 않습니다.</p>${sourceLinks(m.sources.filter((s) => m.points.some((p) => p.source === s)))}</div>`;
+}
+
 function tooltip({ object }: PickingInfo) {
   if (!object || 'market' in object || 'iso' in object) return null;
   const d = object as Picked;
@@ -132,13 +145,13 @@ function searchIndex(): SearchItem[] {
     ...factories.map((f) => ({ kind: 'place' as const, key: f.id, label: f.name, sub: `${COMPANY_LABEL[f.company]} 제조 · ${f.city}, ${st(f.state)}`, hay: f.city, lng: f.lng, lat: f.lat })),
     ...mappedSites.map((d) => ({ kind: 'place' as const, key: d.id, label: d.name, sub: `${COMPANY_LABEL[d.company]} · ${fmtMw(d.mw)} · ${st(d.state)}`, hay: d.customer, lng: d.lng, lat: d.lat })),
     ...campuses.map((c) => ({ kind: 'place' as const, key: c.id, label: c.name, sub: `${c.operator} · ${fmtMw(c.mw)} · ${st(c.state)}`, hay: c.operator, lng: c.lng, lat: c.lat })),
-    ...markets.map((m) => ({ kind: 'market' as const, key: m.id, label: m.name, sub: `DC 시장 · ${st(m.state)}`, hay: '', lng: m.lng, lat: m.lat })),
+    ...markets.map((m) => ({ kind: 'market' as const, key: m.id, label: m.name, sub: st(m.state), hay: '', lng: m.lng, lat: m.lat })),
   ];
   for (const i of items) i.hay = `${i.label} ${i.sub} ${i.hay}`.toLowerCase();
   return items;
 }
 
-function initSearch(cb: { onState(a: string): void; onPlace(id: string): void; onPoint(lng: number, lat: number): void }) {
+function initSearch(cb: { onState(a: string): void; onPlace(id: string): void; onMarket(id: string): void }) {
   const input = document.getElementById('ex-search') as HTMLInputElement | null;
   const list = document.getElementById('ex-search-results');
   if (!input || !list) return;
@@ -168,7 +181,7 @@ function initSearch(cb: { onState(a: string): void; onPlace(id: string): void; o
     render();
     if (h.kind === 'state') cb.onState(h.key);
     else if (h.kind === 'place') cb.onPlace(h.key);
-    else cb.onPoint(h.lng, h.lat);
+    else cb.onMarket(h.key);
   };
 
   input.addEventListener('input', () => {
@@ -415,7 +428,7 @@ export function initExplorer(): ExplorerApi {
     const fc = allSites.filter((s) => s.company === 'fcel');
     const hidden = allSites.length - vSites.length;
     statsEl.innerHTML = `
-      <div class="stat"><small>추정 DC 용량 <span class="badge badge--est">추정</span></small><b>${(totalMarketMw(year) / 1000).toFixed(1)} GW</b></div>
+      <div class="stat"><small>코로케이션 재고 (CBRE·JLL 공개치)</small><b>${(totalMarketMw(year) / 1000).toFixed(1)} GW</b></div>
       <div class="stat"><small>AI 캠퍼스 (공개 용량)</small><b>${vCampuses.length} · ${fmtMw(sum(vCampuses))}</b></div>
       <div class="stat"><small class="c-bloom">Bloom 사이트·계약</small><b>${be.length} · ${fmtMw(sum(be))}</b></div>
       <div class="stat"><small class="c-fcel">FuelCell 사이트·계약</small><b>${fc.length} · ${fmtMw(sum(fc))}</b></div>
@@ -471,7 +484,14 @@ export function initExplorer(): ExplorerApi {
   initSearch({
     onState: (abbr) => api.focusState(abbr),
     onPlace: (id) => api.focusPlace(id),
-    onPoint: (lng, lat) => flyTo(lng, lat, 8),
+    onMarket: (id) => {
+      const m = markets.find((x) => x.id === id);
+      if (!m) return;
+      const swap = () => (detailEl.innerHTML = marketHtml(m));
+      if (document.startViewTransition) document.startViewTransition(swap);
+      else swap();
+      flyTo(m.lng, m.lat, 8);
+    },
   });
 
   yearInput.addEventListener('input', update);

@@ -86,10 +86,23 @@ for (const c of campuses) {
 }
 for (const m of markets) {
   const w = `market ${m.id}`;
-  coords(w, m);
-  const ys = ['2015', '2020', '2025', '2030'].map((y) => m.mw?.[y]);
-  if (ys.some((v) => typeof v !== 'number' || v < 0)) fail(w, 'mw keyframes missing/negative');
-  for (let i = 1; i < ys.length; i++) if (ys[i] < ys[i - 1]) fail(w, 'capacity should not shrink over time');
+  coords(w, m); sourced(w, m);
+  if ('mw' in m) fail(w, 'legacy estimated keyframes (mw) must not come back');
+  if (!Array.isArray(m.points)) fail(w, 'points missing');
+  if (!m.points.length && !m.note) fail(w, 'market without published figures needs a note');
+  const ids = new Set(sources.map((s) => s.id));
+  for (const [i, p] of m.points.entries()) {
+    if (!/^\d{4}-(06|12)$/.test(p.date)) fail(w, `bad period ${p.date}`);
+    if (!(p.mw > 0)) fail(w, `bad mw at ${p.date}`);
+    if (!ids.has(p.source)) fail(w, `unknown source ${p.source}`);
+    if (!m.sources.includes(p.source)) fail(w, `point source ${p.source} not listed in sources`);
+    if (p.basis !== m.points[0].basis) fail(w, 'mixed CBRE/JLL basis in one series');
+    if (i && (p.date <= m.points[i - 1].date || p.mw < m.points[i - 1].mw)) fail(w, 'points must be sorted and non-decreasing');
+  }
+  if (m.cbre) {
+    const pt = (d) => m.points.find((p) => p.date === d)?.mw;
+    if (pt('2025-12') !== m.cbre.h2_2025 || pt('2026-06') !== m.cbre.h1_2026) fail(w, 'cbre field disagrees with points');
+  }
 }
 for (const [i, e] of timeline.entries()) {
   const w = `timeline[${i}]`;
@@ -114,7 +127,7 @@ for (const t of tech) {
   for (const [k, v] of Object.entries(t.scores)) if (!(v >= 1 && v <= 5)) fail(`tech ${t.id}`, `score ${k}=${v}`);
 }
 
-const all = [...factories, ...sites, ...campuses, ...timeline, ...series];
+const all = [...factories, ...sites, ...campuses, ...markets, ...timeline, ...series];
 const unverified = all.filter((r) => r.verified === false).length;
 
 if (errors.length) {

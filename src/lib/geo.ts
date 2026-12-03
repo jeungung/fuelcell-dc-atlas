@@ -1,4 +1,4 @@
-import { markets, yearMarketReaches } from '../data';
+import { marketMaxMw, markets, yearMarketReaches } from '../data';
 import type { Market } from '../types/data';
 
 export type LngLat = [number, number];
@@ -37,9 +37,10 @@ export function buildDensity(unitMw = 25): DensityPoint[] {
   const rand = mulberry32(20261202);
   const out: DensityPoint[] = [];
   for (const m of markets) {
-    const n = Math.round(m.mw['2030'] / unitMw);
+    const max = marketMaxMw(m);
+    const n = Math.round(max / unitMw);
     // Spread scales gently with market size so megamarkets look like sprawling clusters.
-    const spread = 0.12 + Math.min(0.35, Math.sqrt(m.mw['2030']) / 300);
+    const spread = 0.12 + Math.min(0.35, Math.sqrt(max) / 300);
     for (let i = 0; i < n; i++) {
       const r = Math.abs(gaussian(rand)) * spread * (0.4 + (i / n) * 0.9);
       const a = rand() * Math.PI * 2;

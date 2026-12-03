@@ -14,7 +14,8 @@
 - [x] Phase 5 — 스크롤리텔링 5챕터 (sticky ECharts + ScrollTrigger)
 - [x] Phase 6 — KPI 카운트업, 차트 5종, 기술 비교 레이더, 딜 타임라인(가로 핀 스크롤), 프로젝트 테이블 + CSV
 - [~] Phase 7 — 모바일 반응형·reduced-motion·OG 메타 완료 / Lighthouse 측정, OG 이미지 미완
-- [x] 데이터 검증 v3 — 72/72 레코드 1차 출처 대조 완료 (asOf 2026-12-02). 시장별 연도 키프레임만 편집 추정
+- [x] 데이터 검증 v3 — 72/72 레코드 1차 출처 대조 완료 (asOf 2026-12-02)
+- [x] 데이터 v4 — 시장 추정 키프레임 폐기, CBRE·JLL 공개치(`points`)로 교체. 104/104 레코드 출처 대조, 편집 추정 0
 - [x] 상세 지도 — 베이스맵 4종(다크/일반/위성/미니멀), 한글 주 라벨, 주 이동 select, 사이트 이름, 줌 18, 정확/근사/비공개 위치 구분
 - [x] 주별 현황 섹션(`#states`) + 기업 프로필 카드(`#companies`) + 테이블→지도 이동 링크
 - [x] 장소 검색(주·사이트·캠퍼스·공장·시장, 키보드 지원) + 딥링크 `?place=<id>` / `?state=<abbr>` + 링크 복사 + 출처 검증 요약
@@ -40,12 +41,12 @@
 - 지도: MapLibre 6 + deck.gl 9.4 (`@deck.gl/geo-layers`는 취약 의존성 때문에 제외, 파티클은 직접 구현)
 - 모션: GSAP 3.15(ScrollTrigger·SplitText) + Lenis, CSS scroll-driven `.reveal`, View Transitions(상세 패널)
 - 데이터는 `src/data/*.json`에 번들(정적). 모든 레코드 `sources`+`asOf`+`verified`
-- DC 점구름 = 시장별 추정 MW를 25 MW/점으로 분산한 시각화(실제 시설 아님) — UI에 명시
+- DC 점구름 = 시장별 코로케이션 재고 공개치를 25 MW/점으로 분산한 시각화(실제 시설 아님) — UI에 명시
 - MapLibre v6 워커는 `?url`로 명시 지정 (`basemap.ts`) — 안 하면 Vite에서 워커 로드 실패
 - 한글 지명은 베이스맵 글리프에 없음 → 주 라벨은 deck.gl TextLayer(`characterSet:'auto'`)로 그림
 - 위성 = Esri World_Imagery + Esri Reference 라벨 (CARTO raster 라벨은 "API KEY REQUIRED" 워터마크)
 - Site.location: exact/approx/undisclosed — undisclosed는 좌표 null, 지도 제외·통계엔 포함
-- 시장 추정치는 CBRE H1'26 재고에 맞춰 보정(`cbre` 필드 병기)
+- 시장 재고: 주요 7개 = CBRE(H2'25·H1'26, Hillsboro H2'21), 그 외 = JLL Midyear 2025(NJ는 JLL YE2020 포함). 한 시장 = 한 기관. 첫 보고 전 0 / 보고 사이 직선 / 최신 이후 유지. 공개치 없는 17개 시장은 `points: []` + note
 - 헥사곤 레이어는 z5.5–7.2에서 페이드아웃(근접 시 화면 덮음)
 - 캠퍼스 MW는 공식 미공개 시 Epoch AI·Cleanview 추적치를 쓰고 note에 출처 명시 (Fairwater 737, QTS 591, Council Bluffs 237, Mesa 516)
 - 산업용 전기요금은 EIA Electric Power Annual Table 2.4(Total Electric Industry) 단일 표 사용 (2025 = 8.51¢)
@@ -54,15 +55,16 @@
 
 ## 알려진 이슈 / 메모
 - 메인 번들 ~2 MB(gzip 590 KB): maplibre+deck이 히어로에 필요해 eager. 개선하려면 히어로를 idle 시 로드.
-- 시장별 MW(`markets.json`) 연도 키프레임은 추정치(CBRE 1차 시장 7곳만 실측 병기).
+- 코로케이션 재고는 하이퍼스케일 자가 구축분 미포함 → 캠퍼스 레이어로 보완. JLL은 Las Vegas/Reno, Austin/San Antonio를 합산 집계.
+- CBRE 과거(2015·2020) 시장별 재고는 이미지 표/게이트 PDF라 미확보. NoVA H1'20 1,276 MW는 원문 미확인으로 제외.
 - `company-announcements` 출처는 포괄 링크 — 캠퍼스별 개별 URL로 교체 필요.
 
-## 마지막 세션 (2026-12-02, v3)
-- 미검증 23건 전부 원문 대조: 연도 정정(Tulare 2019, Yaphank 2022, Groton 2022, Toyota 2023, Apple 2012-12), Derby 14 MW, Fit Energy 위치(PA Newport Twp), Colossus 2 1.3 GW 등. 출처 58건(포괄 링크 5건 제거).
-- 타임라인 +4건(eBay 2013, Groton 2022, Derby 2023, Fairwater 2026). 근접 줌 마커 축소.
-- dev·프로덕션·딥링크 검증, 콘솔 에러 0.
+## 마지막 세션 (2026-12-02, v4)
+- 시장별 추정 키프레임(2015/2020/2025/2030) 삭제 → CBRE·JLL 공개 재고로 교체(15개 시장, 출처 3건 추가, `market-estimates` 출처 제거).
+- 주 카드: 코로케이션 재고(기관·시점 표기) + AI 캠퍼스 공개 용량. 검색에서 시장 선택 시 상세 카드.
+- 검증기: 레거시 `mw` 금지, 단일 기관, 정렬·비감소, `cbre` 필드 일치 확인.
 
 ## 다음 할 일
-1. 비-CBRE 시장 MW 키프레임을 공개 보고서로 교체 (현재 유일한 추정 영역)
+1. CBRE/JLL 과거 보고서(2015·2020) 원문 확보 시 `points` 앞쪽 보강
 2. Lighthouse 측정 후 번들 분할(히어로 idle 로드)·OG 이미지
 3. 분기 실적 발표 시 `series.json`·KPI 갱신 (Bloom Q4'26 ≈ 2027-02)

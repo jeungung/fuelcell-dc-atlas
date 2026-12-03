@@ -35,20 +35,28 @@ export function series(id: string): Series {
 
 export const YEAR_MIN = 2010;
 export const YEAR_MAX = 2030;
-const KEY_YEARS = [2010, 2015, 2020, 2025, 2030] as const;
+const toYear = (date: string) => Number(date.slice(0, 4)) + Number(date.slice(5, 7)) / 12;
 
-/** Estimated market capacity (MW) at a fractional year, linear between keyframes. 2010 ≈ 55% of 2015. */
+/**
+ * Published colocation inventory (MW) at a fractional year. 0 before the first published
+ * report, straight line between two published reports, held flat after the latest one.
+ */
 export function marketMw(m: Market, year: number): number {
-  const v = [m.mw['2015'] * 0.55, m.mw['2015'], m.mw['2020'], m.mw['2025'], m.mw['2030']];
-  if (year <= KEY_YEARS[0]) return v[0];
-  for (let i = 1; i < KEY_YEARS.length; i++) {
-    if (year <= KEY_YEARS[i]) {
-      const t = (year - KEY_YEARS[i - 1]) / (KEY_YEARS[i] - KEY_YEARS[i - 1]);
-      return v[i - 1] + (v[i] - v[i - 1]) * t;
-    }
+  const p = m.points;
+  if (!p.length || year < toYear(p[0].date)) return 0;
+  for (let i = 1; i < p.length; i++) {
+    const y0 = toYear(p[i - 1].date);
+    const y1 = toYear(p[i].date);
+    if (year <= y1) return p[i - 1].mw + ((p[i].mw - p[i - 1].mw) * (year - y0)) / (y1 - y0);
   }
-  return v[v.length - 1];
+  return p[p.length - 1].mw;
 }
+
+/** Latest published point of a market, if any. */
+export const latestPoint = (m: Market) => m.points.at(-1) ?? null;
+export const marketMaxMw = (m: Market) => Math.max(0, ...m.points.map((p) => p.mw));
+/** "H1 2026" style label for a point date. */
+export const periodLabel = (date: string) => `${Number(date.slice(5, 7)) <= 6 ? 'H1' : 'H2'} ${date.slice(0, 4)}`;
 
 /** Inverse of marketMw: the year at which a market first reaches `mw`. */
 export function yearMarketReaches(m: Market, mw: number): number {

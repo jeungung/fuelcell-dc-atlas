@@ -28,7 +28,6 @@
   {"id": "vantage", "label": "Vantage 1.4 GW Frontier 캠퍼스", "publisher": "DatacenterDynamics", "url": "https://www.datacenterdynamics.com/en/news/vantage-plots-14gw-data-center-campus-in-texas/"},
   {"id": "crusoe", "label": "Crusoe·Tallgrass 와이오밍 1.8 GW (2025-07-24)", "publisher": "Crusoe", "url": "https://www.crusoe.ai/resources/newsroom/crusoe-and-tallgrass-announce-ai-data-center-in-wyoming"},
   {"id": "colossus", "label": "xAI Colossus 1·2 전력 현황", "publisher": "Cleanview", "url": "https://cleanview.co/reports/behind-the-meter-data-centers/full-report/colossus"},
-  {"id": "market-estimates", "label": "시장별 용량 시계열 — CBRE 재고를 앵커로 한 편집 추정 (하이퍼스케일 자가 구축분 포함 추정)", "publisher": "본 사이트 편집", "url": "https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026"},
   {"id": "editorial", "label": "편집자 정성 평가 (벤더 공개 스펙 기반)", "publisher": "본 사이트 편집", "url": "https://www.bloomenergy.com/technology/"},
   {"id": "de-bloom-2012", "label": "Bloom, 델라웨어 Newark 제조센터 착공 (2012-04)", "publisher": "State of Delaware", "url": "https://news.delaware.gov/2012/04/30/bloom-energy-expands-to-east-coast"},
   {"id": "enr-red-lion", "label": "Bloom Red Lion Energy Center (27 MW)", "publisher": "ENR", "url": "https://enr.com/articles/10054-bloom-energys-red-lion-center"},
@@ -56,5 +55,8 @@
   {"id": "cv-arizona", "label": "애리조나 데이터센터 (Google Mesa·Meta Mesa)", "publisher": "Cleanview", "url": "https://cleanview.co/data-centers/arizona"},
   {"id": "lbnl-q22", "label": "Queued Up 2022 Edition (2021년 말 기준)", "publisher": "LBNL", "url": "https://emp.lbl.gov/publications/queued-characteristics-power-plants-0"},
   {"id": "lbnl-q23", "label": "Queued Up 2023 Edition (2022년 말 기준)", "publisher": "LBNL", "url": "https://emp.lbl.gov/publications/queued-characteristics-power-plants-1"},
-  {"id": "eia-epa-2-4", "label": "Electric Power Annual Table 2.4 — 부문별 평균 전기요금", "publisher": "U.S. EIA", "url": "https://www.eia.gov/electricity/annual/html/epa_02_04.html"}
+  {"id": "eia-epa-2-4", "label": "Electric Power Annual Table 2.4 — 부문별 평균 전기요금", "publisher": "U.S. EIA", "url": "https://www.eia.gov/electricity/annual/html/epa_02_04.html"},
+  {"id": "jll-mid25", "label": "North America Data Center Report Midyear 2025 — 시장별 코로케이션 총재고", "publisher": "JLL", "url": "https://realestatedaily-news.com/wp-content/uploads/2025/08/JLL-North-America-Data-Center-Report-Midyear-2025-8.14.25.pdf"},
+  {"id": "cbre-h2-21", "label": "North America Data Center Trends H2 2021 — Hillsboro 재고 109.4 MW", "publisher": "CBRE", "url": "https://www.cbre.com/insights/reports/north-america-data-center-trends-h2-2021"},
+  {"id": "roinj-jll-ye20", "label": "JLL 2020 Year-End Data Center Outlook — 뉴저지 재고 410 MW", "publisher": "ROI-NJ", "url": "https://www.roi-nj.com/2021/03/18/real_estate_development/jll-reports-strong-year-for-n-j-s-data-centers-in-2020/"}
 ]
