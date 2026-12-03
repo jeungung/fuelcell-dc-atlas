@@ -2,14 +2,11 @@ import { MapboxOverlay } from '@deck.gl/mapbox';
 import { PathLayer, ScatterplotLayer } from '@deck.gl/layers';
 import type { IControl } from 'maplibre-gl';
 import { gsap } from 'gsap';
-import { SplitText } from 'gsap/SplitText';
 import { campuses, factories, factoryById, mappedSites, sites, totalMarketMw, YEAR_MAX, YEAR_MIN, type MappedSite } from '../data';
 import { along, buildDensity, curve, type DensityPoint, type LngLat } from '../lib/geo';
 import { prefersReducedMotion, RGB } from '../lib/format';
 import { createMap, stateLabels, US_BOUNDS } from '../map/basemap';
 import type { Campus, Factory } from '../types/data';
-
-gsap.registerPlugin(SplitText);
 
 type Site = MappedSite;
 
@@ -29,7 +26,6 @@ export function initHero() {
   const range = document.getElementById('hero-range') as HTMLInputElement;
   const playBtn = document.getElementById('hero-play') as HTMLButtonElement;
 
-  introTitle();
 
   const wide = window.innerWidth > 860;
   const map = createMap({
@@ -223,27 +219,4 @@ export function initHero() {
 
   render();
   return map;
-}
-
-function introTitle() {
-  const title = document.querySelector<HTMLElement>('[data-split]');
-  if (!title || prefersReducedMotion()) return;
-  const split = SplitText.create(title, { type: 'words,chars', charsClass: 'char' });
-  gsap.from(split.chars, {
-    yPercent: 60,
-    opacity: 0,
-    filter: 'blur(10px)',
-    duration: 1.1,
-    ease: 'expo.out',
-    stagger: 0.025,
-    delay: 0.15,
-  });
-  gsap.from('.hero__copy .lede, .hero__copy .eyebrow, .hero__hud, .hero__legend', {
-    opacity: 0,
-    y: 20,
-    duration: 1,
-    ease: 'power3.out',
-    stagger: 0.12,
-    delay: 0.6,
-  });
 }

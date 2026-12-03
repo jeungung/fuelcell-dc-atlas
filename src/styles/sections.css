@@ -268,7 +268,13 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0.25;
+  /* Inactive steps stay readable (WCAG AA on #000); the heading carries the dimming. */
+  opacity: 0.8;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.step:not(.is-active) .h2 {
+  opacity: 0.72;
   transition: opacity 0.6s var(--ease-out);
 }
 

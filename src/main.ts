@@ -6,7 +6,7 @@ import 'lenis/dist/lenis.css';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initHero } from './sections/hero';
+import { introTitle } from './sections/hero-intro';
 import { initDeals } from './sections/deals';
 import { initProjects, initSources } from './sections/projects';
 import { prefersReducedMotion } from './lib/format';
@@ -37,8 +37,18 @@ document.addEventListener('pointermove', (e) => {
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 });
 
-// ── Eager sections
-initHero();
+// ── Eager sections (light). The hero map (MapLibre + deck.gl, ~70% of the JS) loads as its
+// own chunk once the first paint is done, so text and layout are not blocked by it.
+introTitle();
+{
+  const startHeroMap = () =>
+    import('./sections/hero')
+      .then((m) => m.initHero())
+      .catch((err) => console.error('[atlas] hero map failed', err));
+  const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 300));
+  if (document.readyState === 'complete') idle(startHeroMap);
+  else window.addEventListener('load', () => idle(startHeroMap), { once: true });
+}
 initDeals();
 initProjects();
 initSources();
