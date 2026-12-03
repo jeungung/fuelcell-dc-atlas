@@ -4,9 +4,6 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 // MapLibre v6 resolves its worker relative to its own module URL, which breaks once Vite
 // pre-bundles/fingerprints it. Point it at the emitted asset explicitly.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { TextLayer } from '@deck.gl/layers';
-import { states } from '../data';
-import type { StateInfo } from '../types/data';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -123,34 +120,4 @@ export function createMap(options: Omit<maplibregl.MapOptions, 'style'> & { base
   return map;
 }
 
-const KO_FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Inter, sans-serif';
-
-/**
- * Korean + English state labels drawn by deck.gl (the basemap glyph servers have no Hangul).
- * Fades in with zoom so the national view stays readable.
- */
-export function stateLabels(zoom: number, light = false, id = 'state-labels') {
-  const a = Math.round(255 * Math.min(1, Math.max(0, (zoom - 2.6) / 1.2)) * (zoom > 8 ? 0.35 : 1));
-  const size = Math.min(15, 9 + (zoom - 3) * 2.2);
-  return new TextLayer<StateInfo>({
-    id,
-    data: states,
-    getPosition: (d) => [d.lng, d.lat],
-    getText: (d) => (zoom >= 4.2 ? `${d.ko}\n${d.en} · ${d.abbr}` : `${d.ko}\n${d.abbr}`),
-    getSize: size,
-    getColor: light ? [40, 48, 64, a] : [215, 225, 240, a],
-    fontFamily: KO_FONT,
-    fontWeight: 700,
-    characterSet: 'auto',
-    lineHeight: 1.15,
-    fontSettings: { sdf: true, fontSize: 64, buffer: 6 },
-    outlineWidth: 4,
-    outlineColor: light ? [255, 255, 255, a] : [0, 0, 0, a],
-    getTextAnchor: 'middle',
-    getAlignmentBaseline: 'center',
-    updateTriggers: { getText: zoom >= 4.2, getColor: [a, light], getSize: size },
-    visible: a > 0,
-  });
-}
-
-export { maplibregl, KO_FONT };
+export { maplibregl };

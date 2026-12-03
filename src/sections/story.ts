@@ -40,7 +40,7 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
     },
   },
   {
-    caption: cite('queue-total') + ' — Queued Up 2025·2026 Edition (2021·22년 값은 이전 에디션 근사)',
+    caption: cite('queue-total') + ' — Queued Up 각 연도 에디션(2022·2023 에디션 포함)',
     option: () => {
       const q = pts('queue-total');
       const d = pts('queue-duration');
@@ -141,7 +141,7 @@ const STEPS: { option: () => EChartsOption; caption: string }[] = [
     },
   },
   {
-    caption: cite('henry-hub', 'industrial-price') + ' — 2020–23 전기요금은 근사',
+    caption: cite('henry-hub', 'industrial-price') + ' — 전기요금은 EIA Electric Power Annual Table 2.4',
     option: () => {
       const hh = pts('henry-hub');
       const ip = pts('industrial-price');

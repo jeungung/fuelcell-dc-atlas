@@ -7,7 +7,8 @@ import { campuses, factories, factoryById, mappedSites, markets, periodLabel, si
 import type { Market } from '../types/data';
 import { buildDensity, type DensityPoint } from '../lib/geo';
 import { COMPANY_LABEL, escapeHtml, fmtMw, RGB, SEGMENT_LABEL, STATUS_LABEL } from '../lib/format';
-import { createMap, isLightBasemap, KO_FONT, maplibregl, stateLabels, US_BOUNDS, type Basemap } from '../map/basemap';
+import { createMap, isLightBasemap, maplibregl, US_BOUNDS, type Basemap } from '../map/basemap';
+import { KO_FONT, stateLabels } from '../map/labels';
 import type { Campus, Factory, Status } from '../types/data';
 
 type Site = MappedSite;

@@ -50,8 +50,6 @@ introTitle();
   else window.addEventListener('load', () => idle(startHeroMap), { once: true });
 }
 initDeals();
-initProjects();
-initSources();
 
 // Nav triggers are created after the pinned Deals section so their positions include its pin spacing.
 document.querySelectorAll<HTMLAnchorElement>('.nav__links a').forEach((a) => {
@@ -67,7 +65,7 @@ document.querySelectorAll<HTMLAnchorElement>('.nav__links a').forEach((a) => {
 
 
 // ── Lazy sections: load heavy chunks (ECharts, aggregation layers) as they approach.
-function lazy(id: string, load: () => Promise<void>) {
+function lazy(id: string, load: () => Promise<void>, margin = '600px 0px') {
   const el = document.getElementById(id);
   if (!el) return;
   const io = new IntersectionObserver(
@@ -78,12 +76,13 @@ function lazy(id: string, load: () => Promise<void>) {
         .then(() => ScrollTrigger.refresh())
         .catch((err) => console.error(`[atlas] failed to init #${id}`, err));
     },
-    { rootMargin: '600px 0px' },
+    { rootMargin: margin },
   );
   io.observe(el);
 }
 
-lazy('story', async () => (await import('./sections/story')).initStory());
+// Story sits right under the 100vh hero; a 600px margin would pull ECharts into the first load.
+lazy('story', async () => (await import('./sections/story')).initStory(), '0px 0px -1px 0px'); // edge-adjacent counts as intersecting
 // The explorer is lazy; focus requests (state cards, table rows) wait for it and scroll to it.
 type Api = import('./sections/explorer').ExplorerApi;
 let resolveExplorer!: (a: Api) => void;
@@ -129,5 +128,11 @@ lazy('states', async () =>
   ),
 );
 lazy('indicators', async () => (await import('./sections/indicators')).initIndicators());
+// Bottom-of-page sections: the full project table + source list are DOM-heavy, build them on approach.
+lazy('projects', async () => initProjects());
+lazy('sources', async () => initSources());
 
-window.addEventListener('load', () => ScrollTrigger.refresh());
+// Full-page re-measure (pin spacing etc.) is a long layout task on slow CPUs; run it when idle.
+window.addEventListener('load', () =>
+  'requestIdleCallback' in window ? requestIdleCallback(() => ScrollTrigger.refresh(), { timeout: 1500 }) : ScrollTrigger.refresh(),
+);

@@ -15,6 +15,7 @@
 - [x] Phase 6 — KPI 카운트업, 차트 5종, 기술 비교 레이더, 딜 타임라인(가로 핀 스크롤), 프로젝트 테이블 + CSV
 - [~] Phase 7 — 모바일 반응형·reduced-motion·OG 메타 완료 / Lighthouse 측정, OG 이미지 미완
 - [x] 데이터 검증 v3 — 72/72 레코드 1차 출처 대조 완료 (asOf 2026-12-02)
+- [x] 성능 v6 — MapLibre·deck.gl 청크 분리 + 단계 로드, 스토리/프로젝트/출처 지연 초기화, 히어로 30fps. A/B TBT 780→100, 2,040→1,370, 1,200→950 ms
 - [x] 성능 v5 — 히어로 지도 idle 분할(메인 JS 2.17 MB→209 KB), 폰트 link 전환, 명암 대비·robots.txt, OG/Twitter 카드 + og.png. Lighthouse 성능 33→82~94, 접근성 97→100, SEO 91→100
 - [x] 데이터 v4 — 시장 추정 키프레임 폐기, CBRE·JLL 공개치(`points`)로 교체. 104/104 레코드 출처 대조, 편집 추정 0
 - [x] 상세 지도 — 베이스맵 4종(다크/일반/위성/미니멀), 한글 주 라벨, 주 이동 select, 사이트 이름, 줌 18, 정확/근사/비공개 위치 구분
@@ -55,18 +56,21 @@
 - CSS 커스텀 속성 이름 충돌 주의: `--dc`는 색 토큰. 인라인 폭은 `--w-dc`/`--w-fc`
 
 ## 알려진 이슈 / 메모
-- Lighthouse 변동: 히어로 지도 초기화(basemap 청크 531 KB gzip)가 TBT 측정 창에 걸리면 성능 80점대, 아니면 90점대.
+- Lighthouse 변동이 큼(머신 부하에 민감). 비교는 이전 빌드와 번갈아 A/B로 측정할 것. 히어로 애니메이션이 계속 돌아 TTI 창이 길다.
+- 청크: basemap(MapLibre 298 KB gz) → labels(deck.gl 233 KB gz) 순서. 같은 파일에서 둘을 import하면 다시 한 덩어리가 됨.
 - OG 이미지는 데이터로 생성: `python3 scripts/og-image.py` (macOS Chrome 필요). 데이터 개수 바뀌면 재생성.
 - 코로케이션 재고는 하이퍼스케일 자가 구축분 미포함 → 캠퍼스 레이어로 보완. JLL은 Las Vegas/Reno, Austin/San Antonio를 합산 집계.
 - CBRE 과거(2015·2020) 시장별 재고는 이미지 표/게이트 PDF라 미확보. NoVA H1'20 1,276 MW는 원문 미확인으로 제외.
 - `company-announcements` 출처는 포괄 링크 — 캠퍼스별 개별 URL로 교체 필요.
 
-## 마지막 세션 (2026-12-02, v5)
-- Lighthouse(모바일, 로컬 preview): 성능 33→82/94/92, FCP 5.3→1.7s, LCP 6.3→1.7s, TBT 4,360→260~650ms, 접근성 100, SEO 100, 권장사항 100.
-- `hero-intro.ts`(제목 애니메이션)만 즉시 실행, `hero.ts`(MapLibre·deck.gl)는 load 후 idle 시 동적 import.
-- 페이드인 시작 opacity 0.01(0이면 LCP 후보에서 빠져 LCP가 7.5s로 튐). 비활성 스토리 단계 opacity 0.8, 제목 0.72.
+## 마지막 세션 (2026-12-02, v6)
+- basemap.ts(MapLibre)와 labels.ts(deck TextLayer)를 분리. hero.ts는 지도 생성 → load → yield → hero-layers.ts(deck) 동적 import → yield 순서.
+- 한글 주 라벨(SDF 아틀라스)은 첫 프레임 뒤 idle에 추가. 히어로 렌더 30fps 상한.
+- 스토리 lazy 여백 0(-1px), 프로젝트·출처 섹션 지연 초기화, load 시 ScrollTrigger.refresh는 idle로.
+- A/B(같은 부하 조건, 교차 3쌍): 새 빌드 TBT 100/1,370/950 vs 이전 780/2,040/1,200 ms. FCP·LCP 1.7s 동일.
+- 스토리 캡션 정정: 대기열·전기요금 '근사' 표기 삭제(v3에서 원문 확정됨).
 
 ## 다음 할 일
-1. 히어로 지도 TBT 추가 절감: basemap 청크(1.9 MB)에서 deck 집계 레이어 분리, 첫 프레임 후 점구름 생성
+1. 히어로 애니메이션을 GPU 시간 uniform으로 옮겨 프레임당 attribute 갱신 제거(TBT 추가 절감)
 2. CBRE/JLL 과거 보고서(2015·2020) 원문 확보 시 `markets.json` `points` 보강
 3. 분기 실적 발표 시 `series.json`·KPI 갱신 (Bloom Q4'26 ≈ 2027-02)
